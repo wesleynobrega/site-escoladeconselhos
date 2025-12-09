@@ -45,7 +45,7 @@ export const Header = () => {
       <div className="bg-primary text-white py-2">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
             <div className="text-base font-medium">
-                Escola de Conselhos Tutelares do Piauí
+                Escola de Conselhos do Piauí
             </div>
             <div className="hidden md:flex items-center space-x-4">
             {SOCIAL_LINKS.map((link) => (
@@ -61,7 +61,7 @@ export const Header = () => {
         <div className="flex items-center justify-between h-32">
           <div className="flex-shrink-0">
             <Link to="/">
-              <img className="h-24 w-auto" src="/logo.png" alt="Logo da Escola de Conselhos Tutelares do Piauí" />
+              <img className="h-24 w-auto" src="/logo.png" alt="Escola de Conselhos do Piauí" />
             </Link>
           </div>
           <nav className="hidden md:block">

@@ -54,7 +54,7 @@ export const AboutUsSection = () => {
     <section id="about" className="bg-surface py-16 md:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-text-primary">Nossos Profissionais</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-text-primary">Nossa Equipe</h2>
           <p className="mt-4 text-lg text-text-secondary max-w-3xl mx-auto">
             Juntos, trabalhamos para promover os direitos das crianças e adolescentes e construir uma sociedade mais justa e inclusiva.
           </p>

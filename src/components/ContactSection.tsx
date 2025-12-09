@@ -15,18 +15,18 @@ export const ContactSection = () => {
             <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-6">
                  <div className="flex-shrink-0">
                     <a href="#home">
-                      <img className="h-36 w-auto" src="/logo.png" alt="Logo da Escola de Conselhos Tutelares do Piauí" />
+                      <img className="h-36 w-auto" src="/logo.png" alt="Logo da Escola de Conselhos do Piauí" />
                     </a>
                 </div>
                 <div>
                     <h4 className="font-bold text-lg mb-2">Endereço</h4>
-                    <p className="text-gray-300">Rua Exemplo, 123 - Centro<br/>Teresina, PI - CEP 64000-000</p>
+                    <p className="text-gray-300">UFPI - Campus Ministro Petrônio Portela, - Ininga<br/>Teresina, PI - CEP 64049-550</p>
                 </div>
                  <div>
                     <h4 className="font-bold text-lg mb-2">Contato</h4>
-                    <p className="text-gray-300">Telefone: (86) 99999-9999</p>
+                    <p className="text-gray-300">Telefone: (86) 99812-6826</p>
                      <p className="text-gray-300">
-                        E-mail: <a href="mailto:contato@escoladeconselhos.pi.gov.br" className="text-accent hover:underline">contato@escoladeconselhos.pi.gov.br</a>
+                        E-mail: <a href="mailto:escoladeconselhospi@ufpi.edu.br" className="text-accent hover:underline">escoladeconselhospi@ufpi.edu.br</a>
                     </p>
                 </div>
             </div>
@@ -34,7 +34,7 @@ export const ContactSection = () => {
             <div className="flex flex-col items-center justify-center space-y-6">
                 <p className="text-lg text-center">Fale conosco diretamente pelo WhatsApp!</p>
                 <a
-                    href="https://wa.me/5586999999999" // TODO: Add real WhatsApp number
+                    href="https://wa.me/5586998126826" 
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-4 bg-green-500 text-white font-bold py-4 px-8 rounded-lg text-xl hover:bg-green-600 transition-colors duration-300 shadow-lg"
@@ -46,7 +46,7 @@ export const ContactSection = () => {
         </div>
 
         <div className="border-t border-gray-700 mt-16 pt-8 text-center text-gray-400">
-          <p>&copy; {new Date().getFullYear()} Escola de Conselhos Tutelares do Piauí. Todos os direitos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} Escola de Conselhos do Piauí. Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>

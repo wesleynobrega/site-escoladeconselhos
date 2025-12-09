@@ -26,9 +26,9 @@ export const NewsDetailPage = () => {
         </Link>
         <h1 className="text-3xl md:text-4xl font-extrabold text-text-primary">{article.title}</h1>
         <p className="text-text-secondary mt-2 mb-6">{article.date}</p>
-        <img src={article.imageUrl} alt={article.title} className="w-full h-auto max-h-96 object-cover rounded-lg shadow-lg mb-8" />
-        <div className="prose lg:prose-xl max-w-none text-text-secondary">
-          <p>{article.content}</p>
+        <img src={article.imageUrl} alt={article.title} className="w-full h-auto object-contain rounded-lg shadow-lg mb-8" />
+        <div className="prose lg:prose-xl max-w-none text-text-secondary whitespace-pre-line">
+          {article.content}
         </div>
       </div>
     </div>

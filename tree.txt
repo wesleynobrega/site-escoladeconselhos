@@ -1,0 +1,51 @@
+.
+├── .github
+│   └── workflows
+│       └── deploy.yml
+├── index.html
+├── metadata.json
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── public
+│   ├── logo.png
+│   └── logo.svg
+├── README.md
+├── src
+│   ├── App.tsx
+│   ├── components
+│   │   ├── AboutUsSection.tsx
+│   │   ├── Card.tsx
+│   │   ├── ContactSection.tsx
+│   │   ├── EventsSection.tsx
+│   │   ├── Header.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── Icons.tsx
+│   │   ├── LibrarySection.tsx
+│   │   ├── NewsSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   └── SocialsSection.tsx
+│   ├── constants
+│   │   └── index.tsx
+│   ├── index.css
+│   ├── layouts
+│   │   └── MainLayout.tsx
+│   ├── main.tsx
+│   ├── pages
+│   │   ├── AboutUsPage.tsx
+│   │   ├── GalleryDetailPage.tsx
+│   │   ├── GalleryListPage.tsx
+│   │   ├── HomePage.tsx
+│   │   ├── NewsDetailPage.tsx
+│   │   └── NewsListPage.tsx
+│   └── types
+│       └── index.tsx
+├── tailwind.config.js
+├── tree.txt
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.ts
+└── .vscode
+    └── settings.json
+
+11 directories, 38 files

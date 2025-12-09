@@ -11,67 +11,52 @@ export const NAV_LINKS = [
 ];
 
 export const SOCIAL_LINKS = [
-    { name: 'Instagram', href: '#', icon: InstagramIcon },
-    { name: 'Facebook', href: '#', icon: FacebookIcon },
-    { name: 'LinkedIn', href: '#', icon: LinkedInIcon },
-    { name: 'YouTube', href: '#', icon: YoutubeIcon },
+    { name: 'Instagram', href: 'https://www.instagram.com/escoladeconselhospi/', icon: InstagramIcon },
+    { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61583296533368', icon: FacebookIcon },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/escoladeconselhospi/', icon: LinkedInIcon },
+    { name: 'YouTube', href: 'https://www.youtube.com/@EscoladeConselhosdoPiau%C3%AD', icon: YoutubeIcon },
 ];
 
 export const PROJECTS_DATA: Project[] = [
   {
-    imageUrl: 'https://picsum.photos/seed/project1/400/300',
-    title: 'Formação Continuada 2024',
-    description: 'Capacitação intensiva para conselheiros tutelares sobre as novas diretrizes do ECA.',
+    imageUrl: 'https://images.unsplash.com/photo-1664382953481-141e97ad9825?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    title: 'Formação Básica para Conselheiras e Conselheiros',
+    description: 'Aborda o conteúdo essencial sobre participação social no Brasil, função, tipologias e gestão dos conselhos, atuação dos conselheiros de direitos, de políticas públicas e tutelares e articulação em rede.',
   },
   {
-    imageUrl: 'https://picsum.photos/seed/project2/400/300',
-    title: 'Projeto Sementes do Amanhã',
-    description: 'Iniciativa de prevenção à violência infantil nas escolas da rede pública do Piauí.',
+    imageUrl: 'https://plus.unsplash.com/premium_photo-1682787494977-d013bb5a8773?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    title: 'Estatuto da Juventude e Protagonismo Juvenil',
+    description: 'apresentar o Estatuto da Juventude, contextualizando sua promulgação enquanto marco histórico, social e político do desenvolvimento do Protagonismo Juvenil no Brasil, identificando os diversos contextos que tornam este protagonismo possível, bem como os desafios e perspectivas para a garantia dos direitos da juventude no atual contexto.',
   },
   {
-    imageUrl: 'https://picsum.photos/seed/project3/400/300',
-    title: 'Rede de Apoio Integrada',
-    description: 'Criação de uma plataforma digital para conectar os diferentes atores do SGDCA.',
+    imageUrl: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1472&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    title: 'Oficinas de tecnologias digitais',
+    description: 'Apresenta ferramentas digitais e os procedimentos necessários para realização de eventos online e aborda noções sobre segurança digital.',
   },
 ];
 
 export const NEWS_DATA: NewsArticle[] = [
   {
     id: 1,
-    slug: 'escola-de-conselhos-lanca-novo-curso-ead',
-    imageUrl: 'https://picsum.photos/seed/news1/400/300',
-    title: 'Escola de Conselhos do Piauí lança novo curso EAD',
-    date: '15 de Julho, 2024',
-    excerpt: 'A nova modalidade de ensino a distância visa alcançar conselheiros em todo o estado...',
-    content: 'Com o objetivo de ampliar o acesso à capacitação de qualidade, a Escola de Conselhos Tutelares do Piauí anunciou hoje o lançamento de sua nova plataforma de Ensino a Distância (EAD). O primeiro curso ofertado, "ECA Descomplicado", já está com inscrições abertas e aborda os principais pontos do Estatuto da Criança e do Adolescente de forma didática e interativa. A iniciativa busca atender à demanda dos conselheiros que residem em municípios distantes da capital, garantindo que todos tenham a oportunidade de se atualizar e aprimorar suas práticas profissionais.'
-  },
-  {
-    id: 2,
-    slug: 'seminario-estadual-discute-futuro-dos-direitos-da-crianca',
-    imageUrl: 'https://picsum.photos/seed/news2/400/300',
-    title: 'Seminário Estadual discute o futuro dos Direitos da Criança',
-    date: '10 de Julho, 2024',
-    excerpt: 'Especialistas se reuniram em Teresina para debater os desafios e avanços na área...',
-    content: 'O I Seminário Estadual sobre o Futuro dos Direitos da Criança e do Adolescente, realizado em Teresina, reuniu especialistas, gestores públicos e membros da sociedade civil. Durante dois dias de evento, foram debatidos temas como a erradicação do trabalho infantil, o combate à violência sexual e os desafios da inclusão digital para a juventude. As discussões resultaram na elaboração da "Carta de Teresina", um documento com propostas e compromissos para o fortalecimento do Sistema de Garantia de Direitos no estado.'
-  },
-  {
-    id: 3,
-    slug: 'parceria-com-unicef-fortalece-acoes-no-interior',
-    imageUrl: 'https://picsum.photos/seed/news3/400/300',
-    title: 'Parceria com UNICEF fortalece ações no interior do estado',
-    date: '05 de Julho, 2024',
-    excerpt: 'A colaboração visa ampliar o alcance das capacitações e do suporte técnico...',
-    content: 'Uma nova parceria firmada entre a Escola de Conselhos Tutelares do Piauí e o Fundo das Nações Unidas para a Infância (UNICEF) promete fortalecer as ações de proteção a crianças e adolescentes no interior do estado. O acordo prevê a realização de oficinas de capacitação em municípios estratégicos, além do desenvolvimento de materiais pedagógicos adaptados à realidade local. A colaboração é um passo importante para a interiorização das políticas públicas e para a garantia de que os direitos de todos os meninos e meninas piauienses sejam respeitados.'
-  },
+    slug: 'escola-de-conselhos-aula-magna',
+    imageUrl: '/Convite Banner.png',
+    title: 'Escola de Conselhos do Piauí convida para a aula magna',
+    date: '11 de Dezembro, 2025',
+    excerpt: 'Solenidade de inauguração da Escola de Conselhos do Piauí',
+    content: `A Escola de Conselhos do Piauí convida para a aula magna e solenidade de inauguração, que acontecerá no dia 11 de dezembro de 2025.
+    “Nenhuma criança ou adolescente será objeto de qualquer forma de negligência, discriminação, exploração, violência, crueldade e opressão.
+    "Qualquer atentado aos seus direitos fundamentais será punido na forma da lei."
+    Pois, todas as crianças "gozam de todos os direitos fundamentais e lhe são asseguradas, todas as oportunidades e facilidades para que possam se desenvolver física, mental, moral, espiritual e social, em condições de liberdade e dignidade."`
+  },  
 ];
 
 export const TEAM_DATA: TeamMember[] = [
-  { imageUrl: 'https://picsum.photos/seed/team1/200/200', name: 'Dr. João da Silva', title: 'Coordenador Geral', bio: 'Advogado com mais de 20 anos de experiência na área dos direitos da infância e juventude. Mestre em Políticas Públicas pela Universidade Federal do Piauí, é o responsável pela gestão estratégica da Escola.' },
-  { imageUrl: 'https://picsum.photos/seed/team2/200/200', name: 'Dra. Maria Oliveira', title: 'Coordenadora Pedagógica', bio: 'Pedagoga e Doutora em Educação, Dra. Maria é especialista em metodologias de ensino para adultos. Desenvolve e coordena todos os programas de formação e capacitação oferecidos pela Escola.' },
-  { imageUrl: 'https://picsum.photos/seed/team3/200/200', name: 'Carlos Pereira', title: 'Assessor Jurídico', bio: 'Advogado especialista em Direito da Família e Sucessões, presta assessoria jurídica para a equipe e para os conselheiros, garantindo a conformidade das ações com a legislação vigente.' },
-  { imageUrl: 'https://picsum.photos/seed/team4/200/200', name: 'Ana Souza', title: 'Psicóloga', bio: 'Psicóloga com vasta experiência em atendimento a crianças e adolescentes em situação de vulnerabilidade. Oferece suporte técnico nas formações e desenvolve materiais sobre saúde mental e escuta especializada.' },
-  { imageUrl: 'https://picsum.photos/seed/team5/200/200', name: 'Pedro Costa', title: 'Assistente Social', bio: 'Assistente Social focado na articulação da rede de proteção. Sua expertise contribui para a construção de fluxos de atendimento mais eficientes e humanizados nos municípios piauienses.' },
-  { imageUrl: 'https://picsum.photos/seed/team6/200/200', name: 'Mariana Lima', title: 'Secretária Executiva', bio: 'Responsável pela gestão administrativa e financeira da Escola. Garante que todos os recursos sejam utilizados de forma eficiente para o cumprimento da nossa missão institucional.' },
+  { imageUrl: '/profaantonia.png', name: 'Profa. Antonia Dalva França-Carvalho', title: 'Coordenadora Geral', bio: 'Pós-Doutora em educação pela Universidade de Coimbra. Doutora em Educação pela Universidade Federal do Ceará-UFC/FACED. Mestra em Educação. Especialista em Educação Infantil; em Psicanálise e em Neuropsicopedagogia Institucional Clinica e Hospitalar e Pedagoga.' },
+  { imageUrl: '/profazilda.jpeg', name: 'Profa. Zilda Tizziana Santos Araújo', title: 'Pesquisadora', bio: 'Docente na Universidade Estadual do Piauí, Doutoranda em Educação (PPGEd/UFPI), Mestra em Educação (PPGEd/UFPI), Especialista em Psicopedagogia e Docência no Ensino Superior, Licenciada em Pedagogia, membro do NIPEEPP/UFPI.' },  
+  { imageUrl: '/antonio.png', name: 'Antônio José dos Santos Mendes', title: 'Secretária Executiva', bio: 'Bacharel em Direito pela Faculdade Santo Agostinho, com ampla atuação em conselhos estaduais do Piauí, incluindo Assistência Social e Combate à Pobreza. Ex-presidente por três mandatos e atual presidente do Conselho Estadual de Defesa dos Direitos da Criança e do Adolescente, além de conferencista e palestrante convidado sobre orçamento público em instituições como UFPI e Ministério Público.' },
+  { imageUrl: '/allison.png', name: 'Francisco Alisson de Sousa Martins', title: 'Téc. em Tecnologia da informação', bio: 'Licenciado em Biologia - UFPI, Mestre em Educação - UFPI, Professor SEMED/ Timon-MA.' },
+  { imageUrl: '/vitoria.png', name: 'Ana Vitória Damasceno Amorim', title: 'Monitora', bio: 'Mestranda em Eduacação-UFPI. Membro do Núcleo Interdisciplinar de Pesquisa em Educação e Epistemologia da Prática Profissional-NIPEEPP.' },
+  { imageUrl: '/wesley.jpg', name: 'Msc. Wesley Geraldo de Oliveira da Nóbrega', title: 'Analista de Tecnologia da Informação', bio: 'Mestre em Ciência da Computação, Especialista em Novas Tecnologias Educacionais, Graduado em Ciência da Computação.' },
 ];
 
 const today = new Date();
@@ -84,29 +69,17 @@ lastWeek.setDate(lastWeek.getDate() - 7);
 
 export const EVENTS_DATA: Event[] = [
   {
-    title: 'Palestra: A Escuta Especializada',
-    date: lastWeek.toISOString(),
-    time: '14:00 - 16:00',
-    location: 'Evento Passado',
-  },
+    title: 'Inauguração: Aula Magna da Escola de Conselhos do Piaui',
+    date: '12/11/2025',
+    time: '18:00 - 20:00',
+    location: 'Auditório Afonso Sena - CCN/UFPI',
+  },  
   {
-    title: 'Webinar: Marco Legal da Primeira Infância',
-    date: today.toISOString(),
-    time: '19:00 - 21:00',
-    location: 'Online - via Zoom',
-  },
-  {
-    title: 'Oficina de Práticas Restaurativas',
-    date: tomorrow.toISOString(),
-    time: '09:00 - 17:00',
-    location: 'Auditório Principal, Teresina-PI',
-  },
-  {
-    title: 'Congresso Piauiense do SGDCA',
-    date: nextWeek.toISOString(),
-    time: '08:00 - 18:00',
-    location: 'Centro de Convenções de Teresina',
-  },
+    title: 'Conferência: VII Conferência Ibero-Americana Dos Direitos da Criança',
+    date: '03/24/2026',
+    time: '08:00',
+    location: 'Superior Tribunal de Justiça/DF - Brasil',
+  },  
 ];
 
 export const LIBRARY_DATA: LibraryItem[] = [
@@ -135,25 +108,10 @@ export const LIBRARY_DATA: LibraryItem[] = [
 ];
 
 export const GALLERIES_DATA: PhotoGallery[] = [
-  { id: 1, slug: 'formacao-continuada-2024', title: 'Formação Continuada 2024', description: 'Fotos da capacitação intensiva para conselheiros tutelares.', coverImageUrl: 'https://picsum.photos/seed/gallery1/400/300' },
-  { id: 2, slug: 'seminario-estadual', title: 'Seminário Estadual', description: 'Registros do grande encontro de especialistas em Teresina.', coverImageUrl: 'https://picsum.photos/seed/gallery2/400/300' },
-  { id: 3, slug: 'acoes-no-interior', title: 'Ações no Interior', description: 'Imagens das nossas atividades e oficinas nos municípios do Piauí.', coverImageUrl: 'https://picsum.photos/seed/gallery3/400/300' },
+  { id: 1, slug: 'inauguracao-aula-magna', title: 'Inauguração: Aula Magna da Escola de Conselhos do Piaui', description: 'Fotos em breve.', coverImageUrl: 'https://images.unsplash.com/photo-1611658180626-aefb9ba899b8?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },  
 ];
 
 export const PHOTOS_DATA: Photo[] = [
   // Gallery 1
-  { id: 1, galleryId: 1, imageUrl: 'https://picsum.photos/seed/photo1-1/800/600', caption: 'Abertura do evento' },
-  { id: 2, galleryId: 1, imageUrl: 'https://picsum.photos/seed/photo1-2/800/600', caption: 'Palestra sobre o ECA' },
-  { id: 3, galleryId: 1, imageUrl: 'https://picsum.photos/seed/photo1-3/800/600', caption: 'Dinâmica em grupo' },
-  { id: 4, galleryId: 1, imageUrl: 'https://picsum.photos/seed/photo1-4/800/600', caption: 'Mesa redonda com especialistas' },
-  { id: 5, galleryId: 1, imageUrl: 'https://picsum.photos/seed/photo1-5/800/600', caption: 'Entrega dos certificados' },
-  { id: 6, galleryId: 1, imageUrl: 'https://picsum.photos/seed/photo1-6/800/600', caption: 'Foto oficial da turma' },
-  // Gallery 2
-  { id: 7, galleryId: 2, imageUrl: 'https://picsum.photos/seed/photo2-1/800/600', caption: 'Credenciamento dos participantes' },
-  { id: 8, galleryId: 2, imageUrl: 'https://picsum.photos/seed/photo2-2/800/600', caption: 'Auditório lotado' },
-  { id: 9, galleryId: 2, imageUrl: 'https://picsum.photos/seed/photo2-3/800/600', caption: 'Debate sobre políticas públicas' },
-  // Gallery 3
-  { id: 10, galleryId: 3, imageUrl: 'https://picsum.photos/seed/photo3-1/800/600', caption: 'Oficina em Parnaíba' },
-  { id: 11, galleryId: 3, imageUrl: 'https://picsum.photos/seed/photo3-2/800/600', caption: 'Roda de conversa em Floriano' },
-  { id: 12, galleryId: 3, imageUrl: 'https://picsum.photos/seed/photo3-3/800/600', caption: 'Visita técnica em Picos' },
+  
 ];
