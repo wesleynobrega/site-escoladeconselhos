@@ -58,7 +58,7 @@ export const TEAM_DATA: TeamMember[] = [
   { imageUrl: '/allison.png', name: 'Msc. Francisco Alisson de Sousa Martins', title: 'Téc. em Tecnologia da informação', bio: 'Licenciado em Biologia - UFPI, Mestre em Educação - UFPI, Professor SEMED/ Timon-MA.' },
   { imageUrl: '/vitoria.png', name: 'Ana Vitória Damasceno Amorim', title: 'Monitora', bio: 'Mestranda em Eduacação-UFPI. Membro do Núcleo Interdisciplinar de Pesquisa em Educação e Epistemologia da Prática Profissional-NIPEEPP.' },
   { imageUrl: '/eusimar.png', name: 'Esusimar Vieira', title: 'Auxiliar Técnico', bio: 'Pedagoga, especialista em Psicologia da Educação e mestranda em Educação pela UFPI. Servidora da Rede Estadual do Piauí, atua como assessora pedagógica na SEDUC-PI, com experiência em currículo, planejamento e gestão escolar..' },
-  { imageUrl: '/wesley.jpg', name: 'Msc. Wesley Geraldo de Oliveira da Nóbrega', title: 'Analista de Tecnologia da Informação', bio: 'Mestre em Ciência da Computação, Especialista em Novas Tecnologias Educacionais, Graduado em Ciência da Computação.' },
+  { imageUrl: '/wesley.jpg', name: 'Wesley Geraldo de Oliveira da Nóbrega', title: 'Analista de Tecnologia da Informação', bio: 'Mestre em Ciência da Computação, Especialista em Novas Tecnologias Educacionais, Graduado em Ciência da Computação.' },
 ];
 
 const today = new Date();
