@@ -88,24 +88,24 @@ export const LIBRARY_DATA: LibraryItem[] = [
     {
         type: LibraryItemType.PDF,
         title: 'Estatuto da Criança e do Adolescente (ECA)',
-        link: '#',
+        link: 'https://www.gov.br/mdh/pt-br/assuntos/noticias/2021/julho/trinta-e-um-anos-do-estatuto-da-crianca-e-do-adolescente-confira-as-novas-acoes-para-fortalecer-o-eca/ECA2021_Digital.pdf',
     },
     {
         type: LibraryItemType.PDF,
         title: 'Guia de Atuação do Conselho Tutelar',
-        link: '#',
+        link: 'https://www.cnmp.mp.br/portal/images/Publicacoes/documentos/2023/guia-atuacao-conselho-tutelar.pdf',
     },
     {
         type: LibraryItemType.Video,
         title: 'Palestra sobre Direitos Fundamentais',
         thumbnailUrl: 'https://picsum.photos/seed/video1/400/225',
-        link: 'https://youtube.com',
+        link: 'https://www.youtube.com/watch?v=5cEmY-atBDg',
     },
     {
         type: LibraryItemType.Video,
         title: 'Entendendo o Sistema de Garantia de Direitos',
         thumbnailUrl: 'https://picsum.photos/seed/video2/400/225',
-        link: 'https://youtube.com',
+        link: 'https://www.youtube.com/watch?v=SWDEYq_IkW4',
     },
 ];
 
