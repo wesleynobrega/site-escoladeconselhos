@@ -8,8 +8,27 @@
 ├── package-lock.json
 ├── postcss.config.js
 ├── public
+│   ├── agata.png
+│   ├── allison.png
+│   ├── antonio.png
+│   ├── Banner_Geral.png
+│   ├── banner_hero.png
+│   ├── Banner.png
+│   ├── Convite Banner.png
+│   ├── convite.jpg
+│   ├── Easypanel_arquivos
+│   │   ├── index-6xCJcI4t.css
+│   │   ├── index-DZ7NRAo0.js
+│   │   ├── logomark.svg
+│   │   └── Term-CFbL2ovg.css
+│   ├── Easypanel.html
+│   ├── eusimar.png
 │   ├── logo.png
-│   └── logo.svg
+│   ├── logo.svg
+│   ├── profaantonia.png
+│   ├── profazilda.jpeg
+│   ├── vitoria.png
+│   └── wesley.jpg
 ├── README.md
 ├── src
 │   ├── App.tsx
@@ -48,4 +67,4 @@
 └── .vscode
     └── settings.json
 
-11 directories, 38 files
+12 directories, 56 files

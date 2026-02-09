@@ -1,6 +1,6 @@
 export enum LibraryItemType {
-  PDF = 'pdf',
-  Video = 'video',
+  PDF = "pdf",
+  Video = "video",
 }
 
 export interface Project {
@@ -10,7 +10,7 @@ export interface Project {
 }
 
 export interface NewsArticle {
-  id: number;
+  id: string; // ALTERADO: de number para string
   slug: string;
   imageUrl: string;
   title: string;
@@ -41,14 +41,14 @@ export interface LibraryItem {
 }
 
 export interface Photo {
-  id: number;
-  galleryId: number;
+  id: string; // ALTERADO: de number para string
+  galleryId: string; // ALTERADO: de number para string
   imageUrl: string;
   caption?: string;
 }
 
 export interface PhotoGallery {
-  id: number;
+  id: string; // ALTERADO: de number para string
   slug: string;
   title: string;
   description: string;
