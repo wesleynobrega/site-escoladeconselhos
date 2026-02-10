@@ -31,6 +31,7 @@ export const NAV_LINKS = [
   { name: "Sobre nós", href: "/sobre-nos" },
   { name: "Notícias", href: "/noticias" },
   { name: "Galeria", href: "/galeria" },
+  { name: "Cursos", href: "https://ava.escoladeconselhospi.cloud/" },
   { name: "Contate-nos", href: "#contact" },
 ];
 
