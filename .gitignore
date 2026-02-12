@@ -1,0 +1,23 @@
+# Dependências (O que causou o erro anterior)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variáveis de Ambiente (Segurança)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDEs e Sistema
+.vscode/
+.idea/
+.DS_Store
+thumbs.db
