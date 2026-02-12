@@ -8,7 +8,6 @@ export const NewsDetailPage = () => {
   const { slug } = useParams();
   const article = NEWS_DATA.find((a) => a.slug === slug);
 
-  // Já tens um useEffect para o scroll, podes adicionar a linha do título nele ou criar outro:
   useEffect(() => {
     window.scrollTo(0, 0);
     if (article) {
@@ -54,17 +53,20 @@ export const NewsDetailPage = () => {
             </p>
           </header>
 
-          <div className="aspect-video mb-10 overflow-hidden rounded-xl shadow-lg">
+          {/* AJUSTE AQUI: Mudança de object-cover para object-contain e bg-gray-50 */}
+          <div className="relative mb-10 overflow-hidden rounded-xl shadow-lg bg-gray-50 flex items-center justify-center border border-gray-100">
             <img
               src={article.imageUrl}
               alt={article.title}
-              className="w-full h-full object-cover"
+              className="w-full h-auto max-h-[500px] object-contain"
             />
           </div>
 
-          <div className="prose prose-lg max-w-none text-text-secondary whitespace-pre-line leading-relaxed">
-            {article.content}
-          </div>
+          {/* Renderização do conteúdo com suporte a HTML (dangerouslySetInnerHTML) */}
+          <div
+            className="prose prose-lg max-w-none text-text-secondary whitespace-pre-line leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: article.content }}
+          />
         </article>
       </div>
     </main>
