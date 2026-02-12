@@ -9,15 +9,17 @@ jobs:
   deploy:
     runs-on: self-hosted
     steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.REMOTE_HOST }}
-          username: ${{ secrets.REMOTE_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: 22
-          script: |
-            cd /opt/site-escoladeconselhos
-            git pull origin main
-            npm install
-            npm run build
+      - name: Executar Deploy Local
+        run: |
+          # 1. Entra na pasta do projeto
+          cd /opt/site-escoladeconselhos
+          
+          # 2. Atualiza o código (O usuário wesley já tem o token salvo)
+          git pull origin main
+          
+          # 3. Instala dependências e gera o build
+          npm install
+          npm run build
+          
+          # 4. Garante que o Nginx consiga ler os arquivos
+          sudo chown -R www-data:www-data dist
