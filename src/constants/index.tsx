@@ -100,7 +100,7 @@ export const NEWS_DATA: NewsArticle[] = [
     date: "13 de Fevereiro, 2026",
     excerpt:
       "Abertas 700 vagas para curso gratuito a distância voltado a Conselheiros e profissionais do SGDCA.",
-    content: `A UFPI, por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, abriu seleção para Conselheiros Tutelares e de Direito, além de profissionais do SGDCA.     
+    content: `A UFPI, por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, abriu seleção de conselheiros tutelares,  conselheiros de direitos da criança e do adolescente e  profissionais que atuam no Sistema de Garantia de Direitos para curso de formação.     
     O curso é <strong>gratuito</strong>, totalmente a distância (EAD), e oferece <strong>700 vagas</strong> no total. Para conferir todos os detalhes sobre inscrições e cronograma, baixe o documento oficial:    
     <a href="/assets/docs/edital012026.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Clique aqui para baixar o Edital Nº 01 (PDF)
