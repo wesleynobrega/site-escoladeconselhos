@@ -17,10 +17,6 @@ import {
   TeamMember,
 } from "../types/index";
 
-/**
- * Função auxiliar para gerar o caminho das imagens de forma organizada.
- * Isso evita ter que digitar "/assets/images/..." repetidamente.
- */
 const getImgPath = (
   folder: "team" | "news" | "banners" | "galleries",
   fileName: string,
@@ -82,43 +78,44 @@ export const PROJECTS_DATA: Project[] = [
   },
 ];
 
+// REORGANIZADO: Ordem decrescente de data para aparecerem corretamente no slice(0,3)
 export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
-    slug: "edital-selecao-formacao-conselheiros-deferimento-2026", // Slug mais descritivo para SEO
+    slug: "edital-selecao-formacao-conselheiros-deferimento-2026",
     imageUrl: getImgPath("news", "edital0126-deferimento.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Deferimento das Incrições",
+    title: "Edital Nº 01 – ECP/UFPI: Deferimento das Inscrições",
     date: "10 de Março, 2026",
     excerpt:
-      "A Universidade Federal do Piauí torna público o resultado preliminar da homologação das inscrições referente ao processo seletivo Edital 01/2026 ",
-    content: `A Universidade Federal do Piauí (UFPI), por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, divulga o resultado preliminar da homologação das inscrições referentes ao processo seletivo de conselheiros tutelares, conselheiros de direitos da criança e do adolescente e profissionais que atuam no Sistema de Garantia de Direitos, para participação no curso de formação.
-      O curso é gratuito, realizado totalmente a distância (EAD), e disponibiliza 700 vagas. Para conferir a lista preliminar de inscritos homologados e demais informações sobre o cronograma, acesse o documento oficial:    
+      "A Universidade Federal do Piauí torna público o resultado preliminar da homologação das inscrições referente ao processo seletivo Edital 01/2026",
+    content: `A Universidade Federal do Piauí (UFPI), por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, divulga o resultado preliminar da homologação das inscrições referentes ao processo seletivo...
+    <br/><br/>
     <a href="/assets/docs/edital012026-deferimento.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Clique aqui para baixar o Documento (PDF)
     </a>`,
   },
   {
     id: "2",
-    slug: "escola-de-conselhos-aula-magna",
-    imageUrl: getImgPath("news", "Convite Banner.png"), // Caminho atualizado
-    title: "Escola de Conselhos do Piauí convida para a aula magna",
-    date: "11 de Dezembro, 2025",
-    excerpt: "Solenidade de inauguração da Escola de Conselhos do Piauí",
-    content: `A Escola de Conselhos do Piauí convida para a aula magna e solenidade de inauguração, que acontecerá no dia 11 de dezembro de 2025...`,
-  },
-  {
-    id: "3",
-    slug: "edital-selecao-formacao-conselheiros-2026", // Slug mais descritivo para SEO
+    slug: "edital-selecao-formacao-conselheiros-2026",
     imageUrl: getImgPath("news", "edital0126.png"),
     title: "Edital Nº 01 – ECP/UFPI: Seleção para Curso de Formação",
     date: "13 de Fevereiro, 2026",
     excerpt:
       "Abertas 700 vagas para curso gratuito a distância voltado a Conselheiros e profissionais do SGDCA.",
-    content: `A UFPI, por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, abriu seleção de conselheiros tutelares,  conselheiros de direitos da criança e do adolescente e  profissionais que atuam no Sistema de Garantia de Direitos para curso de formação.     
-    O curso é <strong>gratuito</strong>, totalmente a distância (EAD), e oferece <strong>700 vagas</strong> no total. Para conferir todos os detalhes sobre inscrições e cronograma, baixe o documento oficial:    
+    content: `A UFPI, por meio da Escola de Conselhos do Piauí, abriu seleção de conselheiros... 
+    <br/><br/>
     <a href="/assets/docs/edital012026.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Clique aqui para baixar o Edital Nº 01 (PDF)
     </a>`,
+  },
+  {
+    id: "3",
+    slug: "escola-de-conselhos-aula-magna",
+    imageUrl: getImgPath("news", "Convite Banner.png"),
+    title: "Escola de Conselhos do Piauí convida para a aula magna",
+    date: "11 de Dezembro, 2025",
+    excerpt: "Solenidade de inauguração da Escola de Conselhos do Piauí",
+    content: `A Escola de Conselhos do Piauí convida para a aula magna e solenidade de inauguração...`,
   },
 ];
 
@@ -209,11 +206,10 @@ export const GALLERIES_DATA: PhotoGallery[] = [
     slug: "inauguracao-aula-magna",
     title: "Inauguração: Aula Magna da Escola de Conselhos do Piaui",
     description: "Fotos da aula inaugural e solenidade de abertura.",
-    coverImageUrl: getImgPath("banners", "Banner_Geral.png"), // Exemplo de capa local
+    coverImageUrl: getImgPath("banners", "Banner_Geral.png"),
   },
 ];
 
-// 1. Primeiro criamos o array automatizado (lógica correta!)
 const inaugurationPhotos: Photo[] = Array.from({ length: 8 }, (_, index) => {
   const photoNumber = String(index + 1).padStart(2, "0");
   return {
@@ -224,8 +220,4 @@ const inaugurationPhotos: Photo[] = Array.from({ length: 8 }, (_, index) => {
   };
 });
 
-// 2. Agora exportamos o PHOTOS_DATA combinando os arrays (Correção da sintaxe)
-export const PHOTOS_DATA: Photo[] = [
-  ...inaugurationPhotos,
-  // Aqui você pode adicionar outros arrays de outras galerias no futuro usando o spread operator (...)
-];
+export const PHOTOS_DATA: Photo[] = [...inaugurationPhotos];
