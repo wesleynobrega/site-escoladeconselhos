@@ -85,29 +85,6 @@ export const PROJECTS_DATA: Project[] = [
 export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
-    slug: "escola-de-conselhos-aula-magna",
-    imageUrl: getImgPath("news", "Convite Banner.png"), // Caminho atualizado
-    title: "Escola de Conselhos do Piauí convida para a aula magna",
-    date: "11 de Dezembro, 2025",
-    excerpt: "Solenidade de inauguração da Escola de Conselhos do Piauí",
-    content: `A Escola de Conselhos do Piauí convida para a aula magna e solenidade de inauguração, que acontecerá no dia 11 de dezembro de 2025...`,
-  },
-  {
-    id: "2",
-    slug: "edital-selecao-formacao-conselheiros-2026", // Slug mais descritivo para SEO
-    imageUrl: getImgPath("news", "edital0126.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Seleção para Curso de Formação",
-    date: "13 de Fevereiro, 2026",
-    excerpt:
-      "Abertas 700 vagas para curso gratuito a distância voltado a Conselheiros e profissionais do SGDCA.",
-    content: `A UFPI, por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, abriu seleção de conselheiros tutelares,  conselheiros de direitos da criança e do adolescente e  profissionais que atuam no Sistema de Garantia de Direitos para curso de formação.     
-    O curso é <strong>gratuito</strong>, totalmente a distância (EAD), e oferece <strong>700 vagas</strong> no total. Para conferir todos os detalhes sobre inscrições e cronograma, baixe o documento oficial:    
-    <a href="/assets/docs/edital012026.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Clique aqui para baixar o Edital Nº 01 (PDF)
-    </a>`,
-  },
-  {
-    id: "3",
     slug: "edital-selecao-formacao-conselheiros-deferimento-2026", // Slug mais descritivo para SEO
     imageUrl: getImgPath("news", "edital0126-deferimento.png"),
     title: "Edital Nº 01 – ECP/UFPI: Deferimento das Incrições",
@@ -118,6 +95,29 @@ export const NEWS_DATA: NewsArticle[] = [
       O curso é gratuito, realizado totalmente a distância (EAD), e disponibiliza 700 vagas. Para conferir a lista preliminar de inscritos homologados e demais informações sobre o cronograma, acesse o documento oficial:    
     <a href="/assets/docs/edital012026-deferimento.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Clique aqui para baixar o Documento (PDF)
+    </a>`,
+  },
+  {
+    id: "2",
+    slug: "escola-de-conselhos-aula-magna",
+    imageUrl: getImgPath("news", "Convite Banner.png"), // Caminho atualizado
+    title: "Escola de Conselhos do Piauí convida para a aula magna",
+    date: "11 de Dezembro, 2025",
+    excerpt: "Solenidade de inauguração da Escola de Conselhos do Piauí",
+    content: `A Escola de Conselhos do Piauí convida para a aula magna e solenidade de inauguração, que acontecerá no dia 11 de dezembro de 2025...`,
+  },
+  {
+    id: "3",
+    slug: "edital-selecao-formacao-conselheiros-2026", // Slug mais descritivo para SEO
+    imageUrl: getImgPath("news", "edital0126.png"),
+    title: "Edital Nº 01 – ECP/UFPI: Seleção para Curso de Formação",
+    date: "13 de Fevereiro, 2026",
+    excerpt:
+      "Abertas 700 vagas para curso gratuito a distância voltado a Conselheiros e profissionais do SGDCA.",
+    content: `A UFPI, por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, abriu seleção de conselheiros tutelares,  conselheiros de direitos da criança e do adolescente e  profissionais que atuam no Sistema de Garantia de Direitos para curso de formação.     
+    O curso é <strong>gratuito</strong>, totalmente a distância (EAD), e oferece <strong>700 vagas</strong> no total. Para conferir todos os detalhes sobre inscrições e cronograma, baixe o documento oficial:    
+    <a href="/assets/docs/edital012026.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Clique aqui para baixar o Edital Nº 01 (PDF)
     </a>`,
   },
 ];
