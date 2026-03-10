@@ -106,6 +106,20 @@ export const NEWS_DATA: NewsArticle[] = [
      Clique aqui para baixar o Edital Nº 01 (PDF)
     </a>`,
   },
+  {
+    id: "3",
+    slug: "edital-selecao-formacao-conselheiros-deferimento-2026", // Slug mais descritivo para SEO
+    imageUrl: getImgPath("news", "edital0126-deferimento.png"),
+    title: "Edital Nº 01 – ECP/UFPI: Deferimento das Incrições",
+    date: "10 de Março, 2026",
+    excerpt:
+      "A Universidade Federal do Piauí torna público o resultado preliminar da homologação das inscrições referente ao processo seletivo Edital 01/2026 ",
+    content: `A Universidade Federal do Piauí (UFPI), por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, divulga o resultado preliminar da homologação das inscrições referentes ao processo seletivo de conselheiros tutelares, conselheiros de direitos da criança e do adolescente e profissionais que atuam no Sistema de Garantia de Direitos, para participação no curso de formação.
+      O curso é gratuito, realizado totalmente a distância (EAD), e disponibiliza 700 vagas. Para conferir a lista preliminar de inscritos homologados e demais informações sobre o cronograma, acesse o documento oficial:    
+    <a href="/assets/docs/edital012026-deferimento.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Clique aqui para baixar o Documento (PDF)
+    </a>`,
+  },
 ];
 
 export const TEAM_DATA: TeamMember[] = [
