@@ -90,7 +90,7 @@ export const NEWS_DATA: NewsArticle[] = [
       "A Universidade Federal do Piauí torna público o resultado preliminar da homologação das inscrições referente ao processo seletivo Edital 01/2026",
     content: `A Universidade Federal do Piauí (UFPI), por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, divulga o resultado preliminar da homologação das inscrições referentes ao processo seletivo...
     <br/><br/>
-    <a href="/assets/docs/edital012026-deferimento.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+    <a href="/assets/docs/edital012026-deferimentos.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Clique aqui para baixar o Documento (PDF)
     </a>`,
   },
