@@ -82,7 +82,7 @@ export const PROJECTS_DATA: Project[] = [
 export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
-    slug: "edital-selecao-formacao-conselheiros-deferimento-2026",
+    slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
     imageUrl: getImgPath("news", "primeira-turma.png"),
     title: "Edital Nº 01 – ECP/UFPI: Relação de Cursistas da 1ª Turma",
     date: "10 de Março, 2026",
