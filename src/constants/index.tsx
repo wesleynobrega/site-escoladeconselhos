@@ -83,6 +83,20 @@ export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
     slug: "edital-selecao-formacao-conselheiros-deferimento-2026",
+    imageUrl: getImgPath("news", "primeira-turma.png"),
+    title: "Edital Nº 01 – ECP/UFPI: Relação de Cursistas da 1ª Turma",
+    date: "10 de Março, 2026",
+    excerpt:
+      "A Universidade Federal do Piauí torna público a lista cursistas da 1ª Turma referente ao processo seletivo Edital 01/2026",
+    content: ` A Universidade Federal do Piauí (UFPI) por meio da Escola de Conselhos do Piauí apoiada pelo Ministério dos Direitos Humanos e da Cidadania e pelo Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA), torna público a relação dos cursistas da 1ª Turma do Curso de Formação para Conselheiros Tutelares e Conselheiros de Direitos da Criança e Adolescente e profissionais que atuam no SGDCA.
+    <br/><br/>
+    <a href="/assets/docs/primeira-turma.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Clique aqui para baixar o Documento (PDF)
+    </a>`,
+  },
+  {
+    id: "2",
+    slug: "edital-selecao-formacao-conselheiros-deferimento-2026",
     imageUrl: getImgPath("news", "edital0126-deferimento.png"),
     title: "Edital Nº 01 – ECP/UFPI: Deferimento das Inscrições",
     date: "10 de Março, 2026",
@@ -95,8 +109,8 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "2",
-    slug: "edital-selecao-formacao-conselheiros-2026",
+    id: "3",
+    slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
     imageUrl: getImgPath("news", "edital0126.png"),
     title: "Edital Nº 01 – ECP/UFPI: Seleção para Curso de Formação",
     date: "13 de Fevereiro, 2026",
@@ -109,7 +123,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "3",
+    id: "4",
     slug: "escola-de-conselhos-aula-magna",
     imageUrl: getImgPath("news", "Convite Banner.png"),
     title: "Escola de Conselhos do Piauí convida para a aula magna",
