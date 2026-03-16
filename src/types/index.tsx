@@ -7,8 +7,8 @@ export interface Project {
   imageUrl: string;
   title: string;
   description: string;
+  externalLink: string; // O novo campo para o URL externo
 }
-
 export interface NewsArticle {
   id: string; // ALTERADO: de number para string
   slug: string;

@@ -54,6 +54,7 @@ export const SOCIAL_LINKS = [
   },
 ];
 
+// ATUALIZADO: Adicionado campo 'href' para cada projeto
 export const PROJECTS_DATA: Project[] = [
   {
     imageUrl:
@@ -61,6 +62,7 @@ export const PROJECTS_DATA: Project[] = [
     title: "Formação Básica para Conselheiras e Conselheiros",
     description:
       "Aborda o conteúdo essencial sobre participação social no Brasil, função, tipologias e gestão dos conselhos, atuação dos conselheiros de direitos, de políticas públicas e tutelares e articulação em rede.",
+    externalLink: "https://ava.escoladeconselhospi.cloud/course/view.php?id=3", // Link de exemplo
   },
   {
     imageUrl:
@@ -68,6 +70,7 @@ export const PROJECTS_DATA: Project[] = [
     title: "Estatuto da Juventude e Protagonismo Juvenil",
     description:
       "Apresentar o Estatuto da Juventude, contextualizando sua promulgação enquanto marco histórico, social e político do desenvolvimento do Protagonismo Juvenil no Brasil.",
+    externalLink: "https://ava.escoladeconselhospi.cloud", // Link de exemplo
   },
   {
     imageUrl:
@@ -75,10 +78,11 @@ export const PROJECTS_DATA: Project[] = [
     title: "Oficinas de tecnologias digitais",
     description:
       "Apresenta ferramentas digitais e os procedimentos necessários para realização de eventos online e aborda noções sobre segurança digital.",
+    externalLink: "https://ava.escoladeconselhospi.cloud/", // Link de exemplo
   },
 ];
 
-// REORGANIZADO: Ordem decrescente de data para aparecerem corretamente no slice(0,3)
+// REORGANIZADO: Ordem decrescente de data
 export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
