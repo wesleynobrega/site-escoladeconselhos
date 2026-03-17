@@ -87,7 +87,7 @@ export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
     slug: "edital01-reabertura",
-    imageUrl: getImgPath("news", "primeira-turma.png"),
+    imageUrl: getImgPath("news", "reabertura.png"),
     title: "Edital Nº 01 – ECP/UFPI: Reabertura das Inscrições",
     date: "17 de Março, 2026",
     excerpt:
