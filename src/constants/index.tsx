@@ -86,6 +86,23 @@ export const PROJECTS_DATA: Project[] = [
 export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
+    slug: "edital01-reabertura",
+    imageUrl: getImgPath("news", "primeira-turma.png"),
+    title: "Edital Nº 01 – ECP/UFPI: Reabertura das Inscrições",
+    date: "17 de Março, 2026",
+    excerpt:
+      "A Universidade Federal do Piauí torna público a reabertura do processo seletivo referente ao Edital 01/2026",
+    content: ` A Universidade Federal do Piauí (UFPI) por meio da Escola de Conselhos do Piauí apoiada pelo Ministério dos Direitos Humanos e da Cidadania e pelo Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA), torna público a REABERTURA do Edital 01/2026 - ECP para seleção de cursistas para o Curso de Formação para Conselheiros Tutelares e Conselheiros de Direitos da Criança e Adolescente e profissionais que atuam no SGDCA.
+    <br/><br/>
+    <a href="/assets/docs/edital012026-reabertura.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Clique aqui para baixar o Documento (PDF)
+    </a>
+    <a href="https://forms.gle/jpJexXZh5Ju4MnV66" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Clique aqui para fazer a sua inscrição.
+    </a>`,
+  },
+  {
+    id: "2",
     slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
     imageUrl: getImgPath("news", "primeira-turma.png"),
     title: "Edital Nº 01 – ECP/UFPI: Relação de Cursistas da 1ª Turma",
@@ -99,7 +116,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "2",
+    id: "3",
     slug: "edital-selecao-formacao-conselheiros-deferimento-2026",
     imageUrl: getImgPath("news", "edital0126-deferimento.png"),
     title: "Edital Nº 01 – ECP/UFPI: Deferimento das Inscrições",
@@ -113,7 +130,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "3",
+    id: "4",
     slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
     imageUrl: getImgPath("news", "edital0126.png"),
     title: "Edital Nº 01 – ECP/UFPI: Seleção para Curso de Formação",
@@ -127,7 +144,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "4",
+    id: "5",
     slug: "escola-de-conselhos-aula-magna",
     imageUrl: getImgPath("news", "Convite Banner.png"),
     title: "Escola de Conselhos do Piauí convida para a aula magna",
