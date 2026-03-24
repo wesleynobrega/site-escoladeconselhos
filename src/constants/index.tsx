@@ -94,22 +94,22 @@ export const NEWS_DATA: NewsArticle[] = [
       "A Universidade Federal do Piauí torna público as turmas formadas no processo seletivo referente ao Edital 01/2026",
     content: ` A Universidade Federal do Piauí (UFPI) por meio da Escola de Conselhos do Piauí apoiada pelo Ministério dos Direitos Humanos e da Cidadania e pelo Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA), torna público as turmas formadas do Curso de Formação para Conselheiros Tutelares e Conselheiros de Direitos da Criança e Adolescente e profissionais que atuam no SGDCA.
     <br/>
-    <a href="/assets/docs/TURMA 1- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+    <a href="/assets/docs/TURMA01.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 01 (PDF)
     </a>    
-    <a href="/assets/docs/TURMA 2- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+    <a href="/assets/docs/TURMA02.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 02 (PDF)
     </a>
-    <a href="/assets/docs/TURMA 3- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+    <a href="/assets/docs/TURMA03.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 03 (PDF)
     </a>
-    <a href="/assets/docs/TURMA 4- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+    <a href="/assets/docs/TURMA04.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 04 (PDF)
     </a>
-    <a href="/assets/docs/TURMA 5- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+    <a href="/assets/docs/TURMA05.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 05 (PDF)
     </a>
-    <a href="/assets/docs/TURMA 6- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+    <a href="/assets/docs/TURMA06.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 06 (PDF)
     </a>
     `,
