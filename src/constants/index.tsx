@@ -86,6 +86,41 @@ export const PROJECTS_DATA: Project[] = [
 export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
+    slug: "edital01-turmas",
+    imageUrl: getImgPath("news", "trumas.png"),
+    title: "Edital Nº 01 – ECP/UFPI: Trumas Formadas",
+    date: "23 de Março, 2026",
+    excerpt:
+      "A Universidade Federal do Piauí torna público as turmas formadas no processo seletivo referente ao Edital 01/2026",
+    content: ` A Universidade Federal do Piauí (UFPI) por meio da Escola de Conselhos do Piauí apoiada pelo Ministério dos Direitos Humanos e da Cidadania e pelo Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA), torna público as turmas formadas do Curso de Formação para Conselheiros Tutelares e Conselheiros de Direitos da Criança e Adolescente e profissionais que atuam no SGDCA.
+    <br/>
+    <a href="/assets/docs/TURMA 1- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Turma 01 (PDF)
+    </a>
+    <br/>
+    <a href="/assets/docs/TURMA 2- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Turma 02 (PDF)
+    </a>
+    <br/>
+    <a href="/assets/docs/TURMA 3- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Turma 03 (PDF)
+    </a>
+    <br/>
+    <a href="/assets/docs/TURMA 4- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Turma 04 (PDF)
+    </a>
+    <br/>
+    <a href="/assets/docs/TURMA 5- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Turma 05 (PDF)
+    </a>
+    <br/>
+    <a href="/assets/docs/TURMA 6- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
+     Turma 06 (PDF)
+    </a>
+    `,
+  },
+  {
+    id: "2",
     slug: "edital01-reabertura",
     imageUrl: getImgPath("news", "reabertura.png"),
     title: "Edital Nº 01 – ECP/UFPI: Reabertura das Inscrições",
@@ -102,7 +137,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "2",
+    id: "3",
     slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
     imageUrl: getImgPath("news", "primeira-turma.png"),
     title: "Edital Nº 01 – ECP/UFPI: Relação de Cursistas da 1ª Turma",
@@ -116,7 +151,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "3",
+    id: "4",
     slug: "edital-selecao-formacao-conselheiros-deferimento-2026",
     imageUrl: getImgPath("news", "edital0126-deferimento.png"),
     title: "Edital Nº 01 – ECP/UFPI: Deferimento das Inscrições",
@@ -130,7 +165,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "4",
+    id: "5",
     slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
     imageUrl: getImgPath("news", "edital0126.png"),
     title: "Edital Nº 01 – ECP/UFPI: Seleção para Curso de Formação",
@@ -144,7 +179,7 @@ export const NEWS_DATA: NewsArticle[] = [
     </a>`,
   },
   {
-    id: "5",
+    id: "6",
     slug: "escola-de-conselhos-aula-magna",
     imageUrl: getImgPath("news", "Convite Banner.png"),
     title: "Escola de Conselhos do Piauí convida para a aula magna",
