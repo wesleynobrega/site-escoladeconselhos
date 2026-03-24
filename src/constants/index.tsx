@@ -96,24 +96,19 @@ export const NEWS_DATA: NewsArticle[] = [
     <br/>
     <a href="/assets/docs/TURMA 1- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 01 (PDF)
-    </a>
-    <br/>
+    </a>    
     <a href="/assets/docs/TURMA 2- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 02 (PDF)
     </a>
-    <br/>
     <a href="/assets/docs/TURMA 3- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 03 (PDF)
     </a>
-    <br/>
     <a href="/assets/docs/TURMA 4- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 04 (PDF)
     </a>
-    <br/>
     <a href="/assets/docs/TURMA 5- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 05 (PDF)
     </a>
-    <br/>
     <a href="/assets/docs/TURMA 6- ECP.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
      Turma 06 (PDF)
     </a>
