@@ -87,8 +87,8 @@ export const NEWS_DATA: NewsArticle[] = [
   {
     id: "1",
     slug: "edital01-turmas",
-    imageUrl: getImgPath("news", "trumas.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Trumas Formadas",
+    imageUrl: getImgPath("news", "turmas.png"),
+    title: "Edital Nº 01 – ECP/UFPI: Turmas Formadas",
     date: "23 de Março, 2026",
     excerpt:
       "A Universidade Federal do Piauí torna público as turmas formadas no processo seletivo referente ao Edital 01/2026",
