@@ -15,9 +15,11 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+.env.production
 
 # IDEs e Sistema
 .vscode/
 .idea/
 .DS_Store
-thumbs.db
+thumbs.db.env.production
+dist/
