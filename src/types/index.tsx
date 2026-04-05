@@ -16,15 +16,20 @@ export interface StrapiImageFormat {
   height: number;
 }
 
+// Strapi v5 retorna imagem FLAT (sem attributes)
 export interface StrapiImage {
   id: number;
-  url: string;
-  alternativeText?: string;
+  documentId?: string;
+  url: string; // ← direto, ex: "/uploads/turmas.png"
+  name?: string;
+  alternativeText?: string | null;
+  width?: number;
+  height?: number;
   formats?: {
-    thumbnail?: StrapiImageFormat;
-    small?: StrapiImageFormat;
-    medium?: StrapiImageFormat;
-    large?: StrapiImageFormat;
+    thumbnail?: { url: string; width: number; height: number };
+    small?: { url: string; width: number; height: number };
+    medium?: { url: string; width: number; height: number };
+    large?: { url: string; width: number; height: number };
   };
 }
 
