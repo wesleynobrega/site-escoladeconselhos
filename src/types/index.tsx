@@ -7,8 +7,9 @@ export interface Project {
   imageUrl: string;
   title: string;
   description: string;
-  externalLink: string; // O novo campo para o URL externo
+  externalLink: string;
 }
+
 export interface StrapiImageFormat {
   url: string;
   width: number;
@@ -27,18 +28,18 @@ export interface StrapiImage {
   };
 }
 
-// NewsArticle agora reflete a estrutura do Strapi v5
+// NewsArticle unificado — compatível com Strapi v5 E com constants legado
 export interface NewsArticle {
-  id: number;
-  documentId: string;
+  id: string | number; // string (legado constants) | number (Strapi)
+  documentId?: string;
   slug: string;
   title: string;
-  date: string; // data manual (pode manter para compatibilidade)
-  publishedAt: string; // ← ADD: data automática do Strapi
+  date: string;
+  publishedAt?: string; // data automática do Strapi
   excerpt: string;
-  content: unknown[];
+  content: unknown[] | string; // unknown[] (Strapi Blocks) | string (legado)
   image?: StrapiImage;
-  imageUrl?: string;
+  imageUrl?: string; // compatibilidade com constants legado
 }
 
 export interface TeamMember {
@@ -63,14 +64,14 @@ export interface LibraryItem {
 }
 
 export interface Photo {
-  id: string; // ALTERADO: de number para string
-  galleryId: string; // ALTERADO: de number para string
+  id: string;
+  galleryId: string;
   imageUrl: string;
   caption?: string;
 }
 
 export interface PhotoGallery {
-  id: string; // ALTERADO: de number para string
+  id: string;
   slug: string;
   title: string;
   description: string;

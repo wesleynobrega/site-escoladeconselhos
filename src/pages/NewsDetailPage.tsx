@@ -74,7 +74,7 @@ export const NewsDetailPage = () => {
           {article.title}
         </h1>
 
-        {/* Data */}
+        {/* Data — usa publishedAt se disponível, senão date manual */}
         <p className="text-sm text-gray-400 mb-6">
           {formatDate(article.publishedAt ?? article.date)}
         </p>
@@ -91,9 +91,15 @@ export const NewsDetailPage = () => {
           />
         )}
 
-        {/* BlocksRenderer converte o JSON do Strapi Blocks em elementos React */}
+        {/* Conteúdo — Strapi Blocks (array) ou HTML string (legado constants) */}
         <div className="prose prose-lg max-w-none text-gray-700">
-          <BlocksRenderer content={article.content as any} />
+          {Array.isArray(article.content) ? (
+            <BlocksRenderer content={article.content as any} />
+          ) : (
+            <div
+              dangerouslySetInnerHTML={{ __html: article.content as string }}
+            />
+          )}
         </div>
       </div>
     </main>
