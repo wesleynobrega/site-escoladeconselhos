@@ -35,16 +35,17 @@ export interface StrapiImage {
 
 // NewsArticle unificado — compatível com Strapi v5 E com constants legado
 export interface NewsArticle {
-  id: string | number; // string (legado constants) | number (Strapi)
+  id: string | number;
   documentId?: string;
   slug: string;
   title: string;
-  date: string;
-  publishedAt?: string; // data automática do Strapi
+  date?: string | null;
+  createdAt?: string; // ← adicione o ? aqui
+  publishedAt?: string;
   excerpt: string;
-  content: unknown[] | string; // unknown[] (Strapi Blocks) | string (legado)
+  content: unknown[] | string;
   image?: StrapiImage;
-  imageUrl?: string; // compatibilidade com constants legado
+  imageUrl?: string;
 }
 
 export interface TeamMember {

@@ -1,10 +1,11 @@
 // src/hooks/useNews.ts
-import { NewsArticle } from "../types";
 import { useStrapi } from "./useStrapi";
+import { NewsArticle } from "../types";
 
 export function useNewsList() {
   return useStrapi<NewsArticle[]>("/news-articles", {
-    "sort[0]": "publishedAt:desc", // ← era date:desc
+    "sort[0]": "date:desc", // ← ordena por date primeiro
+    "sort[1]": "createdAt:desc", // ← fallback quando date é null
     populate: "image",
   });
 }

@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronLeftIcon } from "../components/Icons";
 import { useNewsBySlug } from "../hooks/useNews";
 import { STRAPI_URL } from "../services/api";
-import { formatDate } from "../utils/formatDate";
+import { getBestDate } from "../utils/formatDate";
 
 export const NewsDetailPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -76,7 +76,7 @@ export const NewsDetailPage = () => {
 
         {/* Data — usa publishedAt se disponível, senão date manual */}
         <p className="text-sm text-gray-400 mb-6">
-          {formatDate(article.publishedAt ?? article.date)}
+          {getBestDate(article.date, article.createdAt)}
         </p>
 
         {/* Imagem de capa */}

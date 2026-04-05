@@ -4,7 +4,7 @@ import { useNewsList } from "../hooks/useNews";
 import { STRAPI_URL } from "../services/api";
 import { NewsArticle } from "../types";
 import { Card } from "./Card";
-import { formatDate } from "../utils/formatDate";
+import { getBestDate } from "../utils/formatDate";
 
 export const NewsSection = () => {
   const { data: articles, loading, error } = useNewsList();
@@ -49,7 +49,7 @@ export const NewsSection = () => {
                 className="block hover:opacity-90 transition-opacity">
                 <Card imageUrl={getImageUrl(article)} title={article.title}>
                   <p className="text-sm text-gray-400 mb-1">
-                    {formatDate(article.publishedAt ?? article.date)}
+                    {getBestDate(article.date, article.createdAt)}
                   </p>
                   <p className="text-gray-600 text-sm line-clamp-3">
                     {article.excerpt}
