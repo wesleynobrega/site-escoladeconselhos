@@ -1,12 +1,17 @@
 // src/pages/NewsDetailPage.tsx
+import { BlocksRenderer } from "@strapi/blocks-react-renderer";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ChevronLeftIcon } from "../components/Icons";
-import { NEWS_DATA } from "../constants/index";
+import { useNewsBySlug } from "../hooks/useNews";
+import { STRAPI_URL } from "../services/api";
+import { formatDate } from "../utils/formatDate";
 
 export const NewsDetailPage = () => {
-  const { slug } = useParams();
-  const article = NEWS_DATA.find((a) => a.slug === slug);
+  const { slug } = useParams<{ slug: string }>();
+  const { data: articles, loading, error } = useNewsBySlug(slug ?? "");
+
+  const article = articles?.[0];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -15,59 +20,81 @@ export const NewsDetailPage = () => {
     }
   }, [slug, article]);
 
-  if (!article) {
+  const imageUrl = article?.image?.url
+    ? `${STRAPI_URL}${article.image.url}`
+    : (article?.imageUrl ?? null);
+
+  // ── Estado de carregamento ─────────────────────────────────────────────────
+  if (loading) {
     return (
-      <div className="py-20 text-center">
-        <h1 className="text-2xl font-bold text-gray-800">
-          Notícia não encontrada!
-        </h1>
-        <Link
-          to="/noticias"
-          className="text-primary hover:underline mt-4 inline-block">
-          Voltar para todas as notícias
-        </Link>
-      </div>
+      <main className="min-h-screen bg-gray-50 py-16 px-4">
+        <div className="max-w-3xl mx-auto animate-pulse space-y-4">
+          <div className="h-6 bg-gray-200 rounded w-1/4" />
+          <div className="h-10 bg-gray-200 rounded w-3/4" />
+          <div className="h-64 bg-gray-200 rounded" />
+          <div className="space-y-2">
+            <div className="h-4 bg-gray-200 rounded" />
+            <div className="h-4 bg-gray-200 rounded" />
+            <div className="h-4 bg-gray-200 rounded w-5/6" />
+          </div>
+        </div>
+      </main>
     );
   }
 
+  // ── Erro ou não encontrado ─────────────────────────────────────────────────
+  if (error || !article) {
+    return (
+      <main className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4">
+        <p className="text-gray-500 text-lg">Notícia não encontrada.</p>
+        <Link
+          to="/noticias"
+          className="inline-flex items-center gap-1 text-blue-600 hover:underline">
+          <ChevronLeftIcon className="w-4 h-4" />
+          Voltar para Notícias
+        </Link>
+      </main>
+    );
+  }
+
+  // ── Conteúdo principal ─────────────────────────────────────────────────────
   return (
-    <main className="py-12 md:py-20 bg-white min-h-screen">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-        <nav className="mb-8">
-          <Link
-            to="/noticias"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary-dark transition-colors font-semibold group">
-            <ChevronLeftIcon className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-            Voltar para Notícias
-          </Link>
-        </nav>
+    <main className="min-h-screen bg-gray-50 py-16 px-4">
+      <div className="max-w-3xl mx-auto">
+        {/* Botão voltar */}
+        <Link
+          to="/noticias"
+          className="inline-flex items-center gap-1 text-blue-600 hover:underline mb-6">
+          <ChevronLeftIcon className="w-4 h-4" />
+          Voltar para Notícias
+        </Link>
 
-        <article>
-          <header className="mb-8">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-text-primary leading-tight">
-              {article.title}
-            </h1>
-            <p className="text-gray-500 mt-4 flex items-center gap-2">
-              <span className="inline-block w-8 h-px bg-gray-300"></span>
-              {article.date}
-            </p>
-          </header>
+        {/* Título */}
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          {article.title}
+        </h1>
 
-          {/* AJUSTE AQUI: Mudança de object-cover para object-contain e bg-gray-50 */}
-          <div className="relative mb-10 overflow-hidden rounded-xl shadow-lg bg-gray-50 flex items-center justify-center border border-gray-100">
-            <img
-              src={article.imageUrl}
-              alt={article.title}
-              className="w-full h-auto max-h-[500px] object-contain"
-            />
-          </div>
+        {/* Data */}
+        <p className="text-sm text-gray-400 mb-6">
+          {formatDate(article.publishedAt ?? article.date)}
+        </p>
 
-          {/* Renderização do conteúdo com suporte a HTML (dangerouslySetInnerHTML) */}
-          <div
-            className="prose prose-lg max-w-none text-text-secondary whitespace-pre-line leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: article.content }}
+        {/* Imagem de capa */}
+        {imageUrl && (
+          <img
+            src={imageUrl}
+            alt={article.title}
+            width={896}
+            height={504}
+            className="w-full rounded-xl mb-8 object-cover max-h-96"
+            loading="lazy"
           />
-        </article>
+        )}
+
+        {/* BlocksRenderer converte o JSON do Strapi Blocks em elementos React */}
+        <div className="prose prose-lg max-w-none text-gray-700">
+          <BlocksRenderer content={article.content as any} />
+        </div>
       </div>
     </main>
   );

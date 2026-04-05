@@ -1,0 +1,116 @@
+.
+├── .env
+├── .github
+│   └── workflows
+│       └── deploy.yml
+├── .gitignore
+├── index.html
+├── metadata.json
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── public
+│   └── assets
+│       ├── docs
+│       │   ├── APOSTILA DO CURSO__PROFA_RAFA_DEFINITIVA.pdf
+│       │   ├── edital012026-deferimentos.pdf
+│       │   ├── edital012026.pdf
+│       │   ├── edital012026-reabertura.pdf
+│       │   ├── Moodle-para-Alunos.pdf
+│       │   ├── primeira-turma.pdf
+│       │   ├── TURMA 1- ECP.pdf
+│       │   ├── TURMA 2- ECP.pdf
+│       │   ├── TURMA 3- ECP.pdf
+│       │   ├── TURMA 4- ECP.pdf
+│       │   ├── TURMA 5- ECP.pdf
+│       │   └── TURMA 6- ECP.pdf
+│       └── images
+│           ├── banners
+│           │   ├── baner1.png
+│           │   ├── baner2.png
+│           │   ├── banne05.png
+│           │   ├── banner06.png
+│           │   ├── banner08.png
+│           │   ├── banner3.png
+│           │   ├── banner5.png
+│           │   ├── Banner_Geral.png
+│           │   ├── banner_hero.png
+│           │   ├── Banner.png
+│           │   ├── favicon.ico
+│           │   ├── logo.png
+│           │   ├── logo.svg
+│           │   ├── saibamais.png
+│           │   ├── slider01.png
+│           │   ├── slider02.png
+│           │   ├── slider03.png
+│           │   └── slider04.png
+│           ├── galleries
+│           │   └── inauguracao
+│           │       ├── 01.jpeg
+│           │       ├── 02.jpeg
+│           │       ├── 03.jpeg
+│           │       ├── 04.jpeg
+│           │       ├── 05.jpeg
+│           │       ├── 06.jpeg
+│           │       ├── 07.jpeg
+│           │       └── 08.jpeg
+│           ├── news
+│           │   ├── Convite Banner.png
+│           │   ├── convite.jpg
+│           │   ├── edital0126-deferimento.png
+│           │   ├── edital0126.png
+│           │   ├── primeira-turma.png
+│           │   ├── reabertura.png
+│           │   └── turmas.png
+│           └── team
+│               ├── agata.png
+│               ├── allison.png
+│               ├── antonio.png
+│               ├── eusimar.png
+│               ├── profaantonia.png
+│               ├── profazilda.jpeg
+│               ├── vitoria.png
+│               └── wesley.jpg
+├── README.md
+├── src
+│   ├── App.tsx
+│   ├── components
+│   │   ├── AboutUsSection.tsx
+│   │   ├── Card.tsx
+│   │   ├── ContactSection.tsx
+│   │   ├── EventsSection.tsx
+│   │   ├── Header.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── Icons.tsx
+│   │   ├── LibrarySection.tsx
+│   │   ├── NewsSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   └── SocialsSection.tsx
+│   ├── constants
+│   │   └── index.tsx
+│   ├── hooks
+│   │   └── useStrapi.ts
+│   ├── index.css
+│   ├── layouts
+│   │   └── MainLayout.tsx
+│   ├── main.tsx
+│   ├── pages
+│   │   ├── AboutUsPage.tsx
+│   │   ├── GalleryDetailPage.tsx
+│   │   ├── GalleryListPage.tsx
+│   │   ├── HomePage.tsx
+│   │   ├── NewsDetailPage.tsx
+│   │   └── NewsListPage.tsx
+│   ├── services
+│   │   └── api.ts
+│   └── types
+│       └── index.tsx
+├── tailwind.config.js
+├── tree.txt
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.ts
+└── .vscode
+    └── settings.json
+
+21 directories, 93 files

@@ -9,14 +9,36 @@ export interface Project {
   description: string;
   externalLink: string; // O novo campo para o URL externo
 }
+export interface StrapiImageFormat {
+  url: string;
+  width: number;
+  height: number;
+}
+
+export interface StrapiImage {
+  id: number;
+  url: string;
+  alternativeText?: string;
+  formats?: {
+    thumbnail?: StrapiImageFormat;
+    small?: StrapiImageFormat;
+    medium?: StrapiImageFormat;
+    large?: StrapiImageFormat;
+  };
+}
+
+// NewsArticle agora reflete a estrutura do Strapi v5
 export interface NewsArticle {
-  id: string; // ALTERADO: de number para string
+  id: number;
+  documentId: string;
   slug: string;
-  imageUrl: string;
   title: string;
-  date: string;
+  date: string; // data manual (pode manter para compatibilidade)
+  publishedAt: string; // ← ADD: data automática do Strapi
   excerpt: string;
-  content: string;
+  content: unknown[];
+  image?: StrapiImage;
+  imageUrl?: string;
 }
 
 export interface TeamMember {
