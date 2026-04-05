@@ -56,10 +56,12 @@ export interface TeamMember {
 }
 
 export interface Event {
+  id?: number | string;
   title: string;
   date: string;
   time: string;
   location: string;
+  link?: string;
 }
 
 export interface LibraryItem {
