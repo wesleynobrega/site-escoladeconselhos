@@ -21,7 +21,6 @@ export const Header = () => {
       const isAnchor = link.href.startsWith("#");
       const isActive = location.pathname === link.href;
 
-      // Função para fechar o menu ao clicar em qualquer link (mobile)
       const closeMenu = () => {
         if (isMobile) setIsMenuOpen(false);
       };
@@ -53,20 +52,20 @@ export const Header = () => {
   };
 
   return (
-    <header className="bg-surface shadow-md sticky top-0 z-50">
-      {/* Faixa Superior com Info e Redes Sociais */}
+    <header className="bg-white w-full z-50 transition-all shadow-sm">
       <div className="bg-primary text-white py-2">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
           <div className="text-sm md:text-base font-medium">
             Escola de Conselhos do Piauí
           </div>
+
           <div className="hidden md:flex items-center space-x-4">
             {SOCIAL_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                target="_blank" // Segurança: abre em nova aba
-                rel="noopener noreferrer" // Segurança: evita ataques de redirecionamento
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-accent transition-colors duration-300"
                 title={link.name}>
                 <link.icon className="w-5 h-5" />
@@ -76,31 +75,22 @@ export const Header = () => {
         </div>
       </div>
 
-      {/* Navegação Principal */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-24 md:h-32">
+        <div className="flex items-center justify-between h-24 md:h-28">
           <div className="flex-shrink-0">
-            <Link to="/" onClick={() => setIsMenuOpen(false)}>
-              <img
-                className="h-16 md:h-24 w-auto transition-transform hover:scale-105"
-                src="/assets/images/banners/logo.png"
-                alt="Escola de Conselhos do Piauí"
-              />
-            </Link>
+            
           </div>
 
-          {/* Menu Desktop */}
           <nav className="hidden md:block">
             <ul className="ml-10 flex items-center space-x-2">
               {renderNavLinks()}
             </ul>
           </nav>
 
-          {/* Botão Hambúrguer Mobile */}
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-text-secondary hover:text-primary focus:outline-none bg-gray-100/50"
+              className="inline-flex items-center justify-center p-2 rounded-md text-text-secondary hover:text-primary focus:outline-none bg-white/50 backdrop-blur-sm"
               aria-expanded={isMenuOpen}>
               <span className="sr-only">
                 {isMenuOpen ? "Fechar menu" : "Abrir menu"}
@@ -115,23 +105,10 @@ export const Header = () => {
         </div>
       </div>
 
-      {/* Menu Mobile Dropdown */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 animate-in slide-in-from-top duration-300">
+        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-gray-100 shadow-xl absolute w-full left-0 animate-in slide-in-from-top duration-300">
           <ul className="px-4 pt-2 pb-6 space-y-1 sm:px-3">
             {renderNavLinks(true)}
-            <div className="flex items-center justify-center space-x-6 pt-6 px-3 border-t border-gray-100 mt-4">
-              {SOCIAL_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-text-secondary hover:text-primary transition-colors duration-300">
-                  <link.icon className="w-7 h-7" />
-                </a>
-              ))}
-            </div>
           </ul>
         </div>
       )}

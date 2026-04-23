@@ -57,28 +57,11 @@ export const SOCIAL_LINKS = [
 // ATUALIZADO: Adicionado campo 'href' para cada projeto
 export const PROJECTS_DATA: Project[] = [
   {
-    imageUrl:
-      "https://images.unsplash.com/photo-1664382953481-141e97ad9825?q=80&w=1470&auto=format&fit=crop",
+    imageUrl: "/assets/images/banners/CardCurso.png",
     title: "Formação Básica para Conselheiras e Conselheiros",
     description:
-      "Aborda o conteúdo essencial sobre participação social no Brasil, função, tipologias e gestão dos conselhos, atuação dos conselheiros de direitos, de políticas públicas e tutelares e articulação em rede.",
-    externalLink: "https://ava.escoladeconselhospi.cloud/course/view.php?id=3", // Link de exemplo
-  },
-  {
-    imageUrl:
-      "https://plus.unsplash.com/premium_photo-1682787494977-d013bb5a8773?q=80&w=1470&auto=format&fit=crop",
-    title: "Estatuto da Juventude e Protagonismo Juvenil",
-    description:
-      "Apresentar o Estatuto da Juventude, contextualizando sua promulgação enquanto marco histórico, social e político do desenvolvimento do Protagonismo Juvenil no Brasil.",
-    externalLink: "https://ava.escoladeconselhospi.cloud", // Link de exemplo
-  },
-  {
-    imageUrl:
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1472&auto=format&fit=crop",
-    title: "Oficinas de tecnologias digitais",
-    description:
-      "Apresenta ferramentas digitais e os procedimentos necessários para realização de eventos online e aborda noções sobre segurança digital.",
-    externalLink: "https://ava.escoladeconselhospi.cloud/", // Link de exemplo
+      "Formação para Conselheiros Municipais dos Direitos de crianças e adolescentes, Conselheiros Tutelares e profissionais que atuam no Sistema de Garantia de Direitos da Criança e do Adolescente (SGDCA). Sua finalidade é o fortalecimento e a instrumentalização dos Conselhos dos Direitos da Criança e do Adolescente e dos Conselhos Tutelares visando o cumprimento do ECA na garantia da proteção integral de meninos e meninas como uma das formas de colaborar com a proteção social e de prevenção e redução de violações de seus direitos, seus agravamentos ou reincidências.",
+    externalLink: "https://ava.escoladeconselhospi.cloud/",
   },
 ];
 
@@ -187,31 +170,31 @@ export const NEWS_DATA: NewsArticle[] = [
 export const TEAM_DATA: TeamMember[] = [
   {
     imageUrl: getImgPath("team", "profaantonia.png"),
-    name: "Profa. Antonia Dalva França-Carvalho",
+    name: "Profa. Dra. Antonia Dalva França-Carvalho",
     title: "Coordenadora Geral",
     bio: "Pós-Doutora em educação pela Universidade de Coimbra. Doutora em Educação pela UFC.",
   },
   {
     imageUrl: getImgPath("team", "profazilda.jpeg"),
-    name: "Profa. Zilda Tizziana Santos Araújo",
+    name: "Profa. Dra. Zilda Tizziana Santos Araújo",
     title: "Pesquisadora",
     bio: "Docente na UESPI, Doutoranda em Educação (PPGEd/UFPI).",
   },
   {
     imageUrl: getImgPath("team", "antonio.png"),
-    name: "Antônio José dos Santos Mendes",
+    name: "Prof. Antônio José dos Santos Mendes",
     title: "Secretaria Executiva",
     bio: "Bacharel em Direito pela Faculdade Santo Agostinho.",
   },
   {
     imageUrl: getImgPath("team", "agata.png"),
-    name: "Profa. Ágata Laisa Laremberg Alves Cavalcanti",
+    name: "Profa. Dra. Ágata Laisa Laremberg Alves Cavalcanti",
     title: "Coordenadora Pedagógica",
     bio: "Doutora em Educação e Professora Adjunta do DMTE/UFPI.",
   },
   {
     imageUrl: getImgPath("team", "allison.png"),
-    name: "Msc. Francisco Alisson de Sousa Martins",
+    name: "Prof. Msc. Francisco Alisson de Sousa Martins",
     title: "Téc. em Tecnologia da informação",
     bio: "Mestre em Educação - UFPI, Professor SEMED/ Timon-MA.",
   },
