@@ -193,10 +193,10 @@ export const TEAM_DATA: TeamMember[] = [
     bio: "Doutora em Educação e Professora Adjunta do DMTE/UFPI.",
   },
   {
-    imageUrl: getImgPath("team", "allison.png"),
-    name: "Prof. Msc. Francisco Alisson de Sousa Martins",
-    title: "Téc. em Tecnologia da informação",
-    bio: "Mestre em Educação - UFPI, Professor SEMED/ Timon-MA.",
+    imageUrl: getImgPath("team", "mario.jpeg"),
+    name: "Prof. Me. Mário Gomes dos Santos",
+    title: "Secretaria Administrativa",
+    bio: "",
   },
   {
     imageUrl: getImgPath("team", "vitoria.png"),
@@ -205,10 +205,10 @@ export const TEAM_DATA: TeamMember[] = [
     bio: "Mestranda em Educação-UFPI.",
   },
   {
-    imageUrl: getImgPath("team", "eusimar.png"),
-    name: "Esusimar Vieira",
-    title: "Auxiliar Técnico",
-    bio: "Pedagoga, especialista em Psicologia da Educação.",
+    imageUrl: getImgPath("team", "ingrid.jpeg"),
+    name: "Ingrid Emanuelle de Sousa Lima",
+    title: "Acadêmica, Auxiliar Administrativa",
+    bio: "",
   },
   {
     imageUrl: getImgPath("team", "wesley.jpg"),
