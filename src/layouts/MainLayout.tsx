@@ -1,7 +1,7 @@
 import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
-import { ContactSection } from '../components/ContactSection';
 
 export const MainLayout = () => {
   const location = useLocation();
@@ -12,12 +12,12 @@ export const MainLayout = () => {
   }, [location.pathname]);
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main>
+      <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
-      <ContactSection />
-    </>
+      <Footer />
+    </div>
   );
 };

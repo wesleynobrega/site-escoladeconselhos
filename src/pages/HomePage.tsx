@@ -1,36 +1,26 @@
 import { useEffect } from "react";
-import { AboutUsSection } from "../components/AboutUsSection";
 import { EventsSection } from "../components/EventsSection";
 import { HeroSection } from "../components/HeroSection";
 import { LibrarySection } from "../components/LibrarySection";
+import { MissionSection } from "../components/MissionSection";
 import { NewsSection } from "../components/NewsSection";
 import { ProjectsSection } from "../components/ProjectsSection";
-import { SocialsSection } from "../components/SocialsSection";
+import { TeamSection } from "../components/TeamSection";
 
 export const HomePage = () => {
   useEffect(() => {
-    document.title = "Início | Escola de Conselhos do Piauí";
+    document.title = "Escola de Conselhos do Piauí — Formação para a garantia de direitos";
   }, []);
 
   return (
     <>
-      <section className="w-full pt-3">
-        <div className="mx-auto max-w-[98%] rounded-2xl overflow-hidden shadow-lg">
-          <img
-            src="/assets/images/banners/logobanner.png"
-            alt="Banner principal da Escola de Conselhos do Piauí"
-            className="w-full h-[320px] md:h-[460px] lg:h-[580px] object-cover object-center"
-          />
-        </div>
-      </section>
-
       <HeroSection />
+      <MissionSection />
       <ProjectsSection />
       <NewsSection />
-      <AboutUsSection />
       <EventsSection />
+      <TeamSection />
       <LibrarySection />
-      <SocialsSection />
     </>
   );
 };

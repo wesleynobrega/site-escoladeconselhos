@@ -1,129 +1,145 @@
 // src/components/EventsSection.tsx
+import { useMemo } from "react";
 import { useStrapi } from "../hooks/useStrapi";
 import { Event } from "../types/index";
+import { cn } from "../utils/cn";
+import { formatDate, parseDate } from "../utils/formatDate";
+import { ArrowUpRightIcon } from "./Icons";
+import { Container } from "./ui/Container";
+import { Reveal } from "./ui/Reveal";
+import { SectionHeader } from "./ui/SectionHeader";
 
-// Hook específico para eventos
-function useEventsList() {
-  return useStrapi<Event[]>("/events", {
-    "sort[0]": "date:asc", // eventos em ordem cronológica crescente
-  });
+const MAX_PAST_EVENTS = 3;
+
+type Status = "past" | "today" | "future";
+
+function getStatus(eventDate: string): Status {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const date = parseDate(eventDate);
+  date.setHours(0, 0, 0, 0);
+  if (date.getTime() < today.getTime()) return "past";
+  if (date.getTime() === today.getTime()) return "today";
+  return "future";
 }
 
-const EventCard = ({ event }: { event: Event }) => {
-  const getEventStatus = (eventDate: string) => {
-    const now = new Date();
-    const date = new Date(eventDate);
-    now.setHours(0, 0, 0, 0);
-    date.setHours(0, 0, 0, 0);
-    if (date.getTime() < now.getTime()) return "past";
-    if (date.getTime() === now.getTime()) return "today";
-    return "future";
-  };
-
-  const status = getEventStatus(event.date);
-  const isHighlighted = status === "today";
-
-  const cardClasses = `
-    bg-white p-6 rounded-lg shadow-md flex flex-col h-full
-    ${isHighlighted ? "border-2 border-primary ring-4 ring-primary/20" : ""}
-    ${status === "past" ? "opacity-60" : ""}
-    transition-all duration-300
-  `;
+const EventRow = ({ event, status }: { event: Event; status: Status }) => {
+  const date = parseDate(event.date);
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = formatDate(event.date, { month: "short" }).replace(".", "");
+  const monthYear = `${month} ${date.getFullYear()}`;
 
   return (
-    <div className={cardClasses}>
-      {/* Data */}
-      <p className="text-sm font-semibold text-primary mb-1">
-        {new Date(event.date).toLocaleDateString("pt-BR", {
-          day: "2-digit",
-          month: "long",
-          year: "numeric",
-        })}
+    <li
+      className={cn(
+        "grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-3 border-t border-ink/15 py-7 md:grid-cols-12 md:items-baseline md:gap-x-8",
+        status === "past" && "text-ink/50",
+      )}>
+      <p className="row-span-2 md:col-span-2 md:row-span-1">
+        <time dateTime={event.date} className="block">
+          <span className="block font-display text-[2.75rem] font-light leading-none tracking-[-0.03em] tabular-nums">
+            {day}
+          </span>
+          <span className="mt-1 block text-sm">{monthYear}</span>
+        </time>
       </p>
 
-      {/* Título */}
-      <h3 className="text-lg font-bold text-gray-800 mb-3">{event.title}</h3>
+      <div className="md:col-span-6">
+        <h3 className="font-display text-[1.45rem] font-normal leading-[1.2] tracking-[-0.015em]">
+          {event.link ? (
+            <a href={event.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-baseline gap-1.5">
+              <span className="link-line">{event.title}</span>
+              <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
+            </a>
+          ) : (
+            event.title
+          )}
+        </h3>
+      </div>
 
-      {/* Hora */}
-      <p className="text-sm text-gray-500 mb-1">🕐 {event.time}</p>
+      <p className={cn("text-[15px] md:col-span-3", status !== "past" && "text-ink-soft")}>
+        <span className="tabular-nums">{event.time}</span>
+        <span className="block">{event.location}</span>
+      </p>
 
-      {/* Local */}
-      <p className="text-sm text-gray-500 mb-3">📍 {event.location}</p>
-
-      {/* Link externo (se existir) */}
-      {event.link && (
-        <a
-          href={event.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-auto inline-block text-sm text-blue-600 hover:underline font-medium">
-          Saiba mais →
-        </a>
-      )}
-
-      {/* Badge de status */}
-      {isHighlighted && (
-        <span className="mt-2 inline-block bg-primary text-white text-xs px-2 py-1 rounded-full self-start">
-          Hoje!
-        </span>
-      )}
-      {status === "past" && (
-        <span className="mt-2 inline-block bg-gray-200 text-gray-500 text-xs px-2 py-1 rounded-full self-start">
-          Encerrado
-        </span>
-      )}
-    </div>
+      <p className="col-start-2 md:col-span-1 md:col-start-auto md:text-right">
+        {status === "today" && (
+          <span className="inline-block rounded-full bg-sun px-3 py-1 text-[13px] font-medium text-ink">
+            Hoje
+          </span>
+        )}
+        {status === "future" && (
+          <span className="inline-block rounded-full border border-brand/40 px-3 py-1 text-[13px] font-medium text-brand">
+            Em breve
+          </span>
+        )}
+        {status === "past" && <span className="text-[13px]">Encerrado</span>}
+      </p>
+    </li>
   );
 };
 
 export const EventsSection = () => {
-  const { data: events, loading, error } = useEventsList();
+  const { data: events, loading, error } = useStrapi<Event[]>("/events", {
+    "sort[0]": "date:asc",
+  });
+
+  // Próximos primeiro (mais perto no topo), depois os encerrados mais recentes
+  const ordered = useMemo(() => {
+    const withStatus = (events ?? []).map((event) => ({
+      event,
+      status: getStatus(event.date),
+    }));
+    const upcoming = withStatus.filter((e) => e.status !== "past");
+    const past = withStatus
+      .filter((e) => e.status === "past")
+      .reverse()
+      .slice(0, MAX_PAST_EVENTS);
+    return [...upcoming, ...past];
+  }, [events]);
 
   return (
-    <section className="py-16 px-4 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-gray-800 mb-2 text-center">
-          Agenda de Eventos
-        </h2>
-        <p className="text-gray-500 text-center mb-10">
-          Fique por dentro dos próximos eventos:
-        </p>
+    <section aria-labelledby="agenda-titulo" className="bg-paper-deep py-20 md:py-28">
+      <Container>
+        <SectionHeader
+          id="agenda-titulo"
+          index="04"
+          label="Agenda"
+          title="Encontros, aulas e conferências."
+        />
 
-        {/* Skeleton */}
-        {loading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2].map((n) => (
-              <div
-                key={n}
-                className="animate-pulse bg-white rounded-lg h-48 shadow-md"
-              />
-            ))}
-          </div>
-        )}
+        <div className="mt-14 md:mt-20">
+          {loading && (
+            <div className="space-y-px" aria-hidden="true">
+              {[1, 2].map((n) => (
+                <div key={n} className="h-28 animate-pulse border-t border-ink/15 bg-ink/[0.03]" />
+              ))}
+            </div>
+          )}
 
-        {/* Erro */}
-        {!loading && error && (
-          <div className="text-center py-10">
-            <p className="text-red-400 text-sm">{error}</p>
-          </div>
-        )}
+          {!loading && error && (
+            <p className="border-t border-ink/15 pt-6 text-ink-soft">
+              Não foi possível carregar a agenda agora.
+            </p>
+          )}
 
-        {/* Vazio */}
-        {!loading && !error && events?.length === 0 && (
-          <div className="text-center py-10 text-gray-400">
-            <p>Nenhum evento cadastrado ainda.</p>
-          </div>
-        )}
+          {!loading && !error && ordered.length === 0 && (
+            <p className="border-t border-ink/15 pt-6 text-ink-soft">
+              Nenhum evento cadastrado ainda.
+            </p>
+          )}
 
-        {/* Lista de eventos */}
-        {!loading && !error && events && events.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {events.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
-          </div>
-        )}
-      </div>
+          {!loading && !error && ordered.length > 0 && (
+            <Reveal>
+              <ul className="border-b border-ink/15">
+                {ordered.map(({ event, status }) => (
+                  <EventRow key={event.id ?? event.title} event={event} status={status} />
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
+      </Container>
     </section>
   );
 };

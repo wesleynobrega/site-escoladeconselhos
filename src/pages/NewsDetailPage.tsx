@@ -2,10 +2,21 @@
 import { BlocksRenderer } from "@strapi/blocks-react-renderer";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronLeftIcon } from "../components/Icons";
+import { ArrowRightIcon } from "../components/Icons";
+import { Button } from "../components/ui/Button";
+import { Container } from "../components/ui/Container";
 import { useNewsBySlug } from "../hooks/useNews";
-import { STRAPI_URL } from "../services/api";
+import { getStrapiMediaUrl } from "../services/api";
 import { getBestDate } from "../utils/formatDate";
+
+const BackLink = () => (
+  <Link
+    to="/noticias"
+    className="btn !p-0 text-[15px] font-medium text-ink-soft hover:text-ink">
+    <ArrowRightIcon className="h-4 w-4 rotate-180" />
+    <span className="link-line">Todas as notícias</span>
+  </Link>
+);
 
 export const NewsDetailPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -14,94 +25,93 @@ export const NewsDetailPage = () => {
   const article = articles?.[0];
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     if (article) {
       document.title = `${article.title} | Notícias`;
     }
-  }, [slug, article]);
+  }, [article]);
 
   const imageUrl = article?.image?.url
-    ? `${STRAPI_URL}${article.image.url}`
+    ? getStrapiMediaUrl(article.image.url)
     : (article?.imageUrl ?? null);
 
-  // ── Estado de carregamento ─────────────────────────────────────────────────
+  // ── Carregamento ───────────────────────────────────────────────────────────
   if (loading) {
     return (
-      <main className="min-h-screen bg-gray-50 py-16 px-4">
-        <div className="max-w-3xl mx-auto animate-pulse space-y-4">
-          <div className="h-6 bg-gray-200 rounded w-1/4" />
-          <div className="h-10 bg-gray-200 rounded w-3/4" />
-          <div className="h-64 bg-gray-200 rounded" />
-          <div className="space-y-2">
-            <div className="h-4 bg-gray-200 rounded" />
-            <div className="h-4 bg-gray-200 rounded" />
-            <div className="h-4 bg-gray-200 rounded w-5/6" />
-          </div>
+      <Container className="pb-24 pt-14 md:pt-20" >
+        <div className="mx-auto max-w-[68ch] animate-pulse space-y-5" aria-hidden="true">
+          <div className="h-4 w-32 rounded bg-ink/[0.06]" />
+          <div className="h-12 w-full rounded bg-ink/[0.06]" />
+          <div className="h-12 w-3/4 rounded bg-ink/[0.06]" />
         </div>
-      </main>
+      </Container>
     );
   }
 
-  // ── Erro ou não encontrado ─────────────────────────────────────────────────
+  // ── Erro ou não encontrada ─────────────────────────────────────────────────
   if (error || !article) {
     return (
-      <main className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4">
-        <p className="text-gray-500 text-lg">Notícia não encontrada.</p>
-        <Link
-          to="/noticias"
-          className="inline-flex items-center gap-1 text-blue-600 hover:underline">
-          <ChevronLeftIcon className="w-4 h-4" />
-          Voltar para Notícias
-        </Link>
-      </main>
+      <Container className="flex min-h-[60vh] flex-col items-start justify-center py-24">
+        <p className="eyebrow">Notícias</p>
+        <h1 className="mt-5 font-display text-[clamp(2.25rem,5vw,4rem)] font-normal leading-[1.05] tracking-[-0.03em]">
+          Notícia não encontrada.
+        </h1>
+        <p className="mt-5 max-w-[48ch] text-lg text-ink-soft">
+          {error
+            ? "Não foi possível carregar a notícia agora. Tente novamente em alguns instantes."
+            : "O endereço pode ter mudado ou a notícia foi removida."}
+        </p>
+        <Button href="/noticias" className="mt-10">
+          Ver todas as notícias
+        </Button>
+      </Container>
     );
   }
 
-  // ── Conteúdo principal ─────────────────────────────────────────────────────
+  // ── Conteúdo ───────────────────────────────────────────────────────────────
   return (
-    <main className="min-h-screen bg-gray-50 py-16 px-4">
-      <div className="max-w-3xl mx-auto">
-        {/* Botão voltar */}
-        <Link
-          to="/noticias"
-          className="inline-flex items-center gap-1 text-blue-600 hover:underline mb-6">
-          <ChevronLeftIcon className="w-4 h-4" />
-          Voltar para Notícias
-        </Link>
+    <article className="pb-24 md:pb-32">
+      <Container className="pt-10 md:pt-14">
+        <BackLink />
 
-        {/* Título */}
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">
-          {article.title}
-        </h1>
+        <header className="mx-auto mt-12 max-w-[68ch] md:mt-16">
+          <p className="eyebrow tabular-nums">
+            Notícia · {getBestDate(article.date, article.createdAt)}
+          </p>
+          <h1 className="mt-5 font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-normal leading-[1.05] tracking-[-0.03em]">
+            {article.title}
+          </h1>
+        </header>
 
-        {/* Data — usa publishedAt se disponível, senão date manual */}
-        <p className="text-sm text-gray-400 mb-6">
-          {getBestDate(article.date, article.createdAt)}
-        </p>
-
-        {/* Imagem de capa */}
         {imageUrl && (
-          <img
-            src={imageUrl}
-            alt={article.title}
-            width={896}
-            height={504}
-            className="w-full rounded-xl mb-8 object-cover max-h-96"
-            loading="lazy"
-          />
+          <figure className="mx-auto mt-12 max-w-[1080px] md:mt-16">
+            <img
+              src={imageUrl}
+              alt={article.image?.alternativeText || ""}
+              width={article.image?.width ?? 1600}
+              height={article.image?.height ?? 900}
+              onError={(e) => {
+                const figure = e.currentTarget.closest("figure");
+                if (figure) figure.hidden = true;
+              }}
+              className="max-h-[640px] w-full rounded-[6px] bg-paper-deep object-cover"
+            />
+          </figure>
         )}
 
-        {/* Conteúdo — Strapi Blocks (array) ou HTML string (legado constants) */}
-        <div className="prose prose-lg max-w-none text-gray-700">
+        {/* Strapi Blocks (array) ou HTML legado (string) */}
+        <div className="prose prose-lg mx-auto mt-12 max-w-[68ch] md:mt-16">
           {Array.isArray(article.content) ? (
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             <BlocksRenderer content={article.content as any} />
           ) : (
-            <div
-              dangerouslySetInnerHTML={{ __html: article.content as string }}
-            />
+            <div dangerouslySetInnerHTML={{ __html: article.content as string }} />
           )}
         </div>
-      </div>
-    </main>
+
+        <footer className="mx-auto mt-16 max-w-[68ch] border-t border-ink/15 pt-8">
+          <BackLink />
+        </footer>
+      </Container>
+    </article>
   );
 };

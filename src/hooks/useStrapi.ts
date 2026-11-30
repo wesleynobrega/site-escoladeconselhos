@@ -1,9 +1,10 @@
 // src/hooks/useStrapi.ts
 import { useEffect, useState } from "react";
-import { fetchAPI } from "../services/api";
+import { fetchAPI, StrapiPagination } from "../services/api";
 
 interface UseStrapiState<T> {
   data: T | null;
+  pagination: StrapiPagination | null;
   loading: boolean;
   error: string | null;
 }
@@ -13,8 +14,12 @@ export function useStrapi<T>(
   params?: Record<string, string>,
 ): UseStrapiState<T> {
   const [data, setData] = useState<T | null>(null);
+  const [pagination, setPagination] = useState<StrapiPagination | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Serializa os parâmetros para que mudanças (ex.: slug, página) refaçam a busca
+  const paramsKey = JSON.stringify(params ?? {});
 
   useEffect(() => {
     let cancelled = false;
@@ -22,9 +27,11 @@ export function useStrapi<T>(
     setLoading(true);
     setError(null);
 
-    fetchAPI<T>(endpoint, params)
+    fetchAPI<T>(endpoint, JSON.parse(paramsKey))
       .then((result) => {
-        if (!cancelled) setData(result);
+        if (cancelled) return;
+        setData(result.data);
+        setPagination(result.meta?.pagination ?? null);
       })
       .catch((err: Error) => {
         if (!cancelled) setError(err.message);
@@ -33,11 +40,11 @@ export function useStrapi<T>(
         if (!cancelled) setLoading(false);
       });
 
-    // Evita atualizar estado em componente desmontado
+    // Evita atualizar estado em componente desmontado ou com busca obsoleta
     return () => {
       cancelled = true;
     };
-  }, [endpoint]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [endpoint, paramsKey]);
 
-  return { data, loading, error };
+  return { data, pagination, loading, error };
 }

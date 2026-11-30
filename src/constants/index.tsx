@@ -7,29 +7,45 @@ import {
   YoutubeIcon,
 } from "../components/Icons";
 import {
-  Event,
   LibraryItem,
   LibraryItemType,
-  NewsArticle,
   Photo,
   PhotoGallery,
   Project,
   TeamMember,
 } from "../types/index";
 
-const getImgPath = (
-  folder: "team" | "news" | "banners" | "galleries",
-  fileName: string,
-) => `/assets/images/${folder}/${fileName}`;
+const IMG = "/assets/images";
+
+export const COURSES_URL = "https://ava.escoladeconselhospi.cloud/";
+
+export const SITE_IMAGES = {
+  logoMark: `${IMG}/site/logo-mark.webp`,
+  hero: `${IMG}/site/hero-aula-magna.webp`,
+  community: `${IMG}/site/escola-cursistas.webp`,
+  course: `${IMG}/site/curso-formacao.webp`,
+  newsFallback: `${IMG}/site/escola-plateia.webp`,
+};
 
 export const NAV_LINKS = [
-  { name: "Página Inicial", href: "/" },
   { name: "Sobre nós", href: "/sobre-nos" },
   { name: "Notícias", href: "/noticias" },
   { name: "Galeria", href: "/galeria" },
-  { name: "Cursos", href: "https://ava.escoladeconselhospi.cloud/" },
-  { name: "Contate-nos", href: "#contact" },
+  { name: "Contato", href: "#contato" },
 ];
+
+export const CONTACT = {
+  phoneDisplay: "(86) 99812-6826",
+  whatsapp: "https://wa.me/5586998126826",
+  email: "escoladeconselhospi@ufpi.edu.br",
+  emailUser: "escoladeconselhospi",
+  emailDomain: "ufpi.edu.br",
+  addressLines: [
+    "UFPI — Campus Ministro Petrônio Portela, Ininga",
+    "Teresina, PI",
+    "CEP 64049-550",
+  ],
+};
 
 export const SOCIAL_LINKS = [
   {
@@ -54,183 +70,82 @@ export const SOCIAL_LINKS = [
   },
 ];
 
-// ATUALIZADO: Adicionado campo 'href' para cada projeto
+export const PARTNERS = [
+  { role: "Realização", name: "Universidade Federal do Piauí" },
+  { role: "Apoio", name: "Ministério dos Direitos Humanos e da Cidadania" },
+  { role: "Apoio", name: "CONANDA" },
+];
+
+export const FACTS = [
+  { value: "700", label: "vagas no Edital Nº 01/2026" },
+  { value: "6", label: "turmas formadas no primeiro ciclo" },
+  { value: "EaD", label: "curso gratuito e a distância" },
+];
+
+export const AUDIENCES = [
+  "Conselheiros Tutelares",
+  "Conselheiros de Direitos da Criança e do Adolescente",
+  "Profissionais do Sistema de Garantia de Direitos (SGDCA)",
+];
+
 export const PROJECTS_DATA: Project[] = [
   {
-    imageUrl: "/assets/images/banners/CardCurso.png",
+    imageUrl: SITE_IMAGES.course,
     title: "Formação Básica para Conselheiras e Conselheiros",
     description:
       "Formação para Conselheiros Municipais dos Direitos de crianças e adolescentes, Conselheiros Tutelares e profissionais que atuam no Sistema de Garantia de Direitos da Criança e do Adolescente (SGDCA). Sua finalidade é o fortalecimento e a instrumentalização dos Conselhos dos Direitos da Criança e do Adolescente e dos Conselhos Tutelares visando o cumprimento do ECA na garantia da proteção integral de meninos e meninas como uma das formas de colaborar com a proteção social e de prevenção e redução de violações de seus direitos, seus agravamentos ou reincidências.",
-    externalLink: "https://ava.escoladeconselhospi.cloud/",
-  },
-];
-
-// REORGANIZADO: Ordem decrescente de data
-export const NEWS_DATA: NewsArticle[] = [
-  {
-    id: "1",
-    slug: "edital01-turmas",
-    imageUrl: getImgPath("news", "turmas.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Turmas Formadas",
-    date: "23 de Março, 2026",
-    excerpt:
-      "A Universidade Federal do Piauí torna público as turmas formadas no processo seletivo referente ao Edital 01/2026",
-    content: ` A Universidade Federal do Piauí (UFPI) por meio da Escola de Conselhos do Piauí apoiada pelo Ministério dos Direitos Humanos e da Cidadania e pelo Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA), torna público as turmas formadas do Curso de Formação para Conselheiros Tutelares e Conselheiros de Direitos da Criança e Adolescente e profissionais que atuam no SGDCA.
-    <br/>
-    <a href="/assets/docs/TURMA01.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Turma 01 (PDF)
-    </a>    
-    <a href="/assets/docs/TURMA02.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Turma 02 (PDF)
-    </a>
-    <a href="/assets/docs/TURMA03.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Turma 03 (PDF)
-    </a>
-    <a href="/assets/docs/TURMA04.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Turma 04 (PDF)
-    </a>
-    <a href="/assets/docs/TURMA05.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Turma 05 (PDF)
-    </a>
-    <a href="/assets/docs/TURMA06.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Turma 06 (PDF)
-    </a>
-    `,
-  },
-  {
-    id: "2",
-    slug: "edital01-reabertura",
-    imageUrl: getImgPath("news", "reabertura.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Reabertura das Inscrições",
-    date: "17 de Março, 2026",
-    excerpt:
-      "A Universidade Federal do Piauí torna público a reabertura do processo seletivo referente ao Edital 01/2026",
-    content: ` A Universidade Federal do Piauí (UFPI) por meio da Escola de Conselhos do Piauí apoiada pelo Ministério dos Direitos Humanos e da Cidadania e pelo Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA), torna público a REABERTURA do Edital 01/2026 - ECP para seleção de cursistas para o Curso de Formação para Conselheiros Tutelares e Conselheiros de Direitos da Criança e Adolescente e profissionais que atuam no SGDCA.
-    <br/><br/>
-    <a href="/assets/docs/edital012026-reabertura.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Clique aqui para baixar o Documento (PDF)
-    </a>
-    <a href="https://forms.gle/jpJexXZh5Ju4MnV66" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Clique aqui para fazer a sua inscrição.
-    </a>`,
-  },
-  {
-    id: "3",
-    slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
-    imageUrl: getImgPath("news", "primeira-turma.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Relação de Cursistas da 1ª Turma",
-    date: "10 de Março, 2026",
-    excerpt:
-      "A Universidade Federal do Piauí torna público a lista cursistas da 1ª Turma referente ao processo seletivo Edital 01/2026",
-    content: ` A Universidade Federal do Piauí (UFPI) por meio da Escola de Conselhos do Piauí apoiada pelo Ministério dos Direitos Humanos e da Cidadania e pelo Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA), torna público a relação dos cursistas da 1ª Turma do Curso de Formação para Conselheiros Tutelares e Conselheiros de Direitos da Criança e Adolescente e profissionais que atuam no SGDCA.
-    <br/><br/>
-    <a href="/assets/docs/primeira-turma.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Clique aqui para baixar o Documento (PDF)
-    </a>`,
-  },
-  {
-    id: "4",
-    slug: "edital-selecao-formacao-conselheiros-deferimento-2026",
-    imageUrl: getImgPath("news", "edital0126-deferimento.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Deferimento das Inscrições",
-    date: "10 de Março, 2026",
-    excerpt:
-      "A Universidade Federal do Piauí torna público o resultado preliminar da homologação das inscrições referente ao processo seletivo Edital 01/2026",
-    content: `A Universidade Federal do Piauí (UFPI), por meio da Escola de Conselhos do Piauí e em parceria com órgãos nacionais, divulga o resultado preliminar da homologação das inscrições referentes ao processo seletivo...
-    <br/><br/>
-    <a href="/assets/docs/edital012026-deferimentos.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Clique aqui para baixar o Documento (PDF)
-    </a>`,
-  },
-  {
-    id: "5",
-    slug: "edital-selecao-formacao-conselheiros-primeira-turma-2026",
-    imageUrl: getImgPath("news", "edital0126.png"),
-    title: "Edital Nº 01 – ECP/UFPI: Seleção para Curso de Formação",
-    date: "13 de Fevereiro, 2026",
-    excerpt:
-      "Abertas 700 vagas para curso gratuito a distância voltado a Conselheiros e profissionais do SGDCA.",
-    content: `A UFPI, por meio da Escola de Conselhos do Piauí, abriu seleção de conselheiros... 
-    <br/><br/>
-    <a href="/assets/docs/edital012026.pdf" target="_blank" class="download-link" style="color: #007bff; text-decoration: underline; font-weight: bold;">
-     Clique aqui para baixar o Edital Nº 01 (PDF)
-    </a>`,
-  },
-  {
-    id: "6",
-    slug: "escola-de-conselhos-aula-magna",
-    imageUrl: getImgPath("news", "Convite Banner.png"),
-    title: "Escola de Conselhos do Piauí convida para a aula magna",
-    date: "11 de Dezembro, 2025",
-    excerpt: "Solenidade de inauguração da Escola de Conselhos do Piauí",
-    content: `A Escola de Conselhos do Piauí convida para a aula magna e solenidade de inauguração...`,
+    externalLink: COURSES_URL,
   },
 ];
 
 export const TEAM_DATA: TeamMember[] = [
   {
-    imageUrl: getImgPath("team", "profaantonia.png"),
+    imageUrl: `${IMG}/team/profaantonia.webp`,
     name: "Profa. Dra. Antonia Dalva França-Carvalho",
     title: "Coordenadora Geral",
     bio: "Pós-Doutora em educação pela Universidade de Coimbra. Doutora em Educação pela UFC.",
   },
   {
-    imageUrl: getImgPath("team", "profazilda.jpeg"),
+    imageUrl: `${IMG}/team/profazilda.webp`,
     name: "Profa. Dra. Zilda Tizziana Santos Araújo",
     title: "Pesquisadora",
     bio: "Docente na UESPI, Doutoranda em Educação (PPGEd/UFPI).",
   },
   {
-    imageUrl: getImgPath("team", "antonio.png"),
+    imageUrl: `${IMG}/team/antonio.webp`,
     name: "Prof. Antônio José dos Santos Mendes",
     title: "Secretaria Executiva",
     bio: "Bacharel em Direito pela Faculdade Santo Agostinho.",
   },
   {
-    imageUrl: getImgPath("team", "agata.png"),
+    imageUrl: `${IMG}/team/agata.webp`,
     name: "Profa. Dra. Ágata Laisa Laremberg Alves Cavalcanti",
     title: "Coordenadora Pedagógica",
     bio: "Doutora em Educação e Professora Adjunta do DMTE/UFPI.",
   },
   {
-    imageUrl: getImgPath("team", "mario.jpeg"),
+    imageUrl: `${IMG}/team/mario.webp`,
     name: "Prof. Me. Mário Gomes dos Santos",
     title: "Secretaria Administrativa",
     bio: "",
   },
   {
-    imageUrl: getImgPath("team", "vitoria.png"),
+    imageUrl: `${IMG}/team/vitoria.webp`,
     name: "Ana Vitória Damasceno Amorim",
     title: "Monitora",
     bio: "Mestranda em Educação-UFPI.",
   },
   {
-    imageUrl: getImgPath("team", "ingrid.jpeg"),
+    imageUrl: `${IMG}/team/ingrid.webp`,
     name: "Ingrid Emanuelle de Sousa Lima",
     title: "Acadêmica, Auxiliar Administrativa",
     bio: "",
   },
   {
-    imageUrl: getImgPath("team", "wesley.jpg"),
+    imageUrl: `${IMG}/team/wesley.webp`,
     name: "Wesley Geraldo de Oliveira da Nóbrega",
     title: "Analista de Tecnologia da Informação",
     bio: "Mestre em Ciência da Computação.",
-  },
-];
-
-export const EVENTS_DATA: Event[] = [
-  {
-    title: "Inauguração: Aula Magna da Escola de Conselhos do Piaui",
-    date: "12/11/2025",
-    time: "18:00 - 20:00",
-    location: "Auditório Afonso Sena - CCN/UFPI",
-  },
-  {
-    title:
-      "Conferência: VII Conferência Ibero-Americana Dos Direitos da Criança",
-    date: "03/24/2026",
-    time: "08:00",
-    location: "Superior Tribunal de Justiça/DF - Brasil",
   },
 ];
 
@@ -238,12 +153,13 @@ export const LIBRARY_DATA: LibraryItem[] = [
   {
     type: LibraryItemType.PDF,
     title: "Estatuto da Criança e do Adolescente (ECA)",
+    source: "gov.br — Ministério dos Direitos Humanos",
     link: "https://www.gov.br/mdh/pt-br/assuntos/noticias/2021/julho/trinta-e-um-anos-do-estatuto-da-crianca-e-do-adolescente-confira-as-novas-acoes-para-fortalecer-o-eca/ECA2021_Digital.pdf",
   },
   {
     type: LibraryItemType.Video,
     title: "Palestra sobre Direitos Fundamentais",
-    thumbnailUrl: "https://picsum.photos/seed/video1/400/225",
+    source: "YouTube",
     link: "https://www.youtube.com/watch?v=5cEmY-atBDg",
   },
 ];
@@ -252,9 +168,11 @@ export const GALLERIES_DATA: PhotoGallery[] = [
   {
     id: "1",
     slug: "inauguracao-aula-magna",
-    title: "Inauguração: Aula Magna da Escola de Conselhos do Piaui",
+    title: "Inauguração: Aula Magna da Escola de Conselhos do Piauí",
     description: "Fotos da aula inaugural e solenidade de abertura.",
-    coverImageUrl: getImgPath("banners", "Banner_Geral.png"),
+    coverImageUrl: `${IMG}/galleries/inauguracao/06.webp`,
+    date: "2025-12-11",
+    location: "Auditório Afonso Sena — CCN/UFPI",
   },
 ];
 
@@ -263,8 +181,8 @@ const inaugurationPhotos: Photo[] = Array.from({ length: 8 }, (_, index) => {
   return {
     id: `inauguracao-${photoNumber}`,
     galleryId: "1",
-    imageUrl: `/assets/images/galleries/inauguracao/${photoNumber}.jpeg`,
-    caption: `Registro da Aula Magna - Foto ${photoNumber}`,
+    imageUrl: `${IMG}/galleries/inauguracao/${photoNumber}.webp`,
+    caption: `Registro da Aula Magna — Foto ${photoNumber}`,
   };
 });
 
