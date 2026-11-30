@@ -1,56 +1,53 @@
-// Fix: Use relative paths instead of aliases to resolve module errors.
-import { LIBRARY_DATA } from '../constants/index';
-import { LibraryItem, LibraryItemType } from '../types/index';
-import { BookIcon, PlayIcon } from './Icons';
+import { LIBRARY_DATA } from "../constants/index";
+import { LibraryItemType } from "../types/index";
+import { ArrowUpRightIcon } from "./Icons";
+import { Container } from "./ui/Container";
+import { Reveal } from "./ui/Reveal";
+import { SectionHeader } from "./ui/SectionHeader";
 
-const LibraryCard = ({ item }: { item: LibraryItem }) => {
-    const isPdf = item.type === LibraryItemType.PDF;
+export const LibrarySection = () => (
+  <section aria-labelledby="biblioteca-titulo" className="pb-24 pt-20 md:pb-32 md:pt-28">
+    <Container>
+      <SectionHeader
+        id="biblioteca-titulo"
+        index="06"
+        label="Biblioteca"
+        title="Materiais de referência para a sua atuação."
+      />
 
-    return (
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col group">
-            {isPdf ? (
-                <div className="bg-secondary h-48 flex items-center justify-center">
-                    <BookIcon className="w-24 h-24 text-white opacity-70" />
-                </div>
-            ) : (
-                <div className="relative h-48">
-                    <img src={item.thumbnailUrl} alt={item.title} className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <PlayIcon className="w-20 h-20 text-white" />
-                    </div>
-                </div>
-            )}
-            <div className="p-6 flex-grow flex flex-col">
-                <h3 className="text-lg font-bold text-text-primary mb-4 flex-grow">{item.title}</h3>
+      <Reveal className="mt-14 md:mt-20">
+        <ul className="border-b border-ink/15">
+          {LIBRARY_DATA.map((item) => {
+            const isPdf = item.type === LibraryItemType.PDF;
+            return (
+              <li key={item.link}>
                 <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto w-full text-center bg-primary text-white font-semibold py-2 px-4 rounded-md hover:bg-secondary transition-colors duration-300"
-                >
-                    {isPdf ? 'Baixar PDF' : 'Assistir no YouTube'}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 border-t border-ink/15 py-7 md:grid-cols-12 md:gap-8">
+                  <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-brand md:col-span-2 md:col-start-1 md:row-start-1">
+                    {isPdf ? "PDF" : "Vídeo"}
+                  </span>
+                  <span className="col-span-2 row-start-2 md:col-span-6 md:col-start-3 md:row-start-1">
+                    <span className="link-line font-display text-[1.45rem] leading-[1.2] tracking-[-0.015em] md:text-[1.75rem]">
+                      {item.title}
+                    </span>
+                  </span>
+                  <span className="hidden text-[15px] text-ink-soft md:col-span-3 md:col-start-9 md:row-start-1 md:block">
+                    {item.source}
+                  </span>
+                  <span className="col-start-2 row-start-1 flex justify-end md:col-span-1 md:col-start-12">
+                    <span className="grid h-11 w-11 place-items-center rounded-full border border-ink/20">
+                      <ArrowUpRightIcon className="btn-arrow btn-arrow-diag h-4 w-4" />
+                    </span>
+                  </span>
                 </a>
-            </div>
-        </div>
-    );
-};
-
-export const LibrarySection = () => {
-  return (
-    <section id="gallery" className="bg-surface py-16 md:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-text-primary">Biblioteca Virtual</h2>
-          <p className="mt-4 text-lg text-text-secondary max-w-3xl mx-auto">
-            Aqui você encontra uma coleção de recursos essenciais para a capacitação e atualização.
-          </p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {LIBRARY_DATA.map((item, index) => (
-            <LibraryCard key={index} item={item} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+              </li>
+            );
+          })}
+        </ul>
+      </Reveal>
+    </Container>
+  </section>
+);

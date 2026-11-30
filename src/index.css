@@ -1,3 +1,207 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Motion tokens — curvas fortes (emil-design-eng).
+ * ease-out: entradas/saídas · ease-in-out: movimento na tela · drawer: painéis.
+ */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+    font-feature-settings: "cv11", "ss03";
+  }
+
+  ::selection {
+    background: #0b6b3a;
+    color: #f6f3ec;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0b6b3a;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .font-display {
+    font-optical-sizing: auto;
+  }
+}
+
+@layer components {
+  /* Rótulo de seção: "01 — Cursos" */
+  .eyebrow {
+    @apply text-[13px] font-medium uppercase tracking-[0.14em] text-ink-soft;
+  }
+
+  /* Botões: feedback de press + troca de cor (propriedades explícitas, nunca `all`) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium leading-none;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    @apply bg-brand text-paper;
+  }
+  .btn-secondary {
+    @apply border border-ink/20 text-ink;
+  }
+  .btn-sun {
+    @apply bg-sun text-ink;
+  }
+  .btn-arrow {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  /* Sublinhado que cresce da esquerda e sai pela direita */
+  .link-line {
+    position: relative;
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 250ms var(--ease-out);
+  }
+  .link-line[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Imagens com zoom sutil no hover do card */
+  .zoom-img {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  /* Revelação única ao rolar (useInView) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-clip {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1100ms var(--ease-in-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal[data-revealed="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-clip[data-revealed="true"] {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Entrada do hero: uma vez por visita, com delays não uniformes */
+  .enter {
+    animation: enter-rise 700ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .enter-fade {
+    animation: fade-only 600ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .enter-clip {
+    animation: enter-unclip 1100ms var(--ease-in-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes enter-unclip {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hover só em dispositivos com mouse — toque dispara hover falso */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    @apply bg-brand-deep;
+  }
+  .btn-secondary:hover {
+    @apply border-ink/50;
+  }
+  .btn-sun:hover {
+    background-color: #f08a3e;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+  .btn:hover .btn-arrow-diag,
+  .group:hover .btn-arrow-diag {
+    transform: translate(2px, -2px);
+  }
+  .link-line:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .group:hover .zoom-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Movimento reduzido: menos e mais suave — só opacidade, sem deslocamento */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition: opacity 400ms ease;
+  }
+  .reveal-clip {
+    clip-path: none;
+    transition: none;
+  }
+  .enter,
+  .enter-fade,
+  .enter-clip {
+    animation: fade-only 400ms ease both;
+  }
+  .zoom-img,
+  .btn-arrow {
+    transition: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+}

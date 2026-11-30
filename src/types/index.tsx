@@ -68,7 +68,7 @@ export interface LibraryItem {
   type: LibraryItemType;
   title: string;
   link: string;
-  thumbnailUrl?: string;
+  source?: string;
 }
 
 export interface Photo {
@@ -84,4 +84,6 @@ export interface PhotoGallery {
   title: string;
   description: string;
   coverImageUrl: string;
+  date?: string;
+  location?: string;
 }

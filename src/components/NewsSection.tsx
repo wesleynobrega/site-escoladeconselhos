@@ -1,77 +1,67 @@
 // src/components/NewsSection.tsx
-import { Link } from "react-router-dom";
 import { useNewsList } from "../hooks/useNews";
-import { STRAPI_URL } from "../services/api";
-import { NewsArticle } from "../types";
-import { Card } from "./Card";
-import { getBestDate } from "../utils/formatDate";
+import { NewsCard, NewsCardSkeleton } from "./NewsCard";
+import { TextLink } from "./ui/Button";
+import { Container } from "./ui/Container";
+import { Reveal } from "./ui/Reveal";
+import { SectionHeader } from "./ui/SectionHeader";
 
 export const NewsSection = () => {
-  const { data: articles, loading, error } = useNewsList();
-
-  const getImageUrl = (article: NewsArticle): string => {
-    if (article.image?.url) return `${STRAPI_URL}${article.image.url}`;
-    if (article.imageUrl) return article.imageUrl;
-    return "/assets/images/banners/Banner_Geral.png";
-  };
+  // Busca apenas as 3 notícias exibidas na página inicial
+  const { data: articles, loading, error } = useNewsList(1, 3);
+  const [featured, ...rest] = articles ?? [];
 
   return (
-    <section className="py-16 px-4 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-gray-800 mb-10 text-center">
-          Confira nossas últimas notícias
-        </h2>
+    <section aria-labelledby="noticias-titulo" className="py-20 md:py-28">
+      <Container>
+        <SectionHeader
+          id="noticias-titulo"
+          index="03"
+          label="Notícias"
+          title="Editais, turmas e o que acontece na Escola."
+          action={<TextLink href="/noticias">Todas as notícias</TextLink>}
+        />
 
-        {/* Skeleton */}
-        {loading && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
-              <div
-                key={n}
-                className="animate-pulse bg-gray-100 rounded-xl h-64"
-              />
-            ))}
-          </div>
-        )}
+        <div className="mt-14 md:mt-20">
+          {loading && (
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+              <div className="lg:col-span-7">
+                <NewsCardSkeleton feature />
+              </div>
+              <div className="space-y-8 lg:col-span-5">
+                <NewsCardSkeleton />
+              </div>
+            </div>
+          )}
 
-        {/* Erro */}
-        {!loading && error && (
-          <p className="text-center text-red-400 text-sm">{error}</p>
-        )}
+          {!loading && error && (
+            <p className="border-t border-ink/15 pt-6 text-ink-soft">
+              Não foi possível carregar as notícias agora. Tente novamente em
+              alguns instantes.
+            </p>
+          )}
 
-        {/* Cards */}
-        {!loading && !error && articles && articles.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {articles.slice(0, 3).map((article) => (
-              <Link
-                key={article.id}
-                to={`/noticias/${article.slug}`}
-                className="block hover:opacity-90 transition-opacity">
-                <Card imageUrl={getImageUrl(article)} title={article.title}>
-                  <p className="text-sm text-gray-400 mb-1">
-                    {getBestDate(article.date, article.createdAt)}
-                  </p>
-                  <p className="text-gray-600 text-sm line-clamp-3">
-                    {article.excerpt}
-                  </p>
-                  <span className="text-blue-600 text-sm font-medium mt-2 inline-block">
-                    Leia mais →
-                  </span>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        )}
+          {!loading && !error && !featured && (
+            <p className="border-t border-ink/15 pt-6 text-ink-soft">
+              Nenhuma notícia publicada ainda.
+            </p>
+          )}
 
-        {/* Botão ver todas */}
-        <div className="text-center mt-10">
-          <Link
-            to="/noticias"
-            className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
-            Ver todas as notícias
-          </Link>
+          {!loading && !error && featured && (
+            // Uma entrada para o bloco inteiro — sem cascata de cards
+            <Reveal className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+              <NewsCard article={featured} layout="feature" className="lg:col-span-7" />
+              {rest.length > 0 && (
+                <div className="lg:col-span-5 [&>*:last-child]:border-b">
+                  {rest.map((article) => (
+                    <NewsCard key={article.id} article={article} layout="compact" />
+                  ))}
+                </div>
+              )}
+            </Reveal>
+          )}
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

@@ -1,81 +1,94 @@
 // src/pages/NewsListPage.tsx
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { Card } from "../components/Card";
+import { useSearchParams } from "react-router-dom";
+import { ChevronLeftIcon, ChevronRightIcon } from "../components/Icons";
+import { NewsCard, NewsCardSkeleton } from "../components/NewsCard";
+import { Container } from "../components/ui/Container";
+import { PageHeader } from "../components/ui/PageHeader";
 import { useNewsList } from "../hooks/useNews";
-import { STRAPI_URL } from "../services/api";
-import { NewsArticle } from "../types";
-import { getBestDate } from "../utils/formatDate";
+
+const PAGE_SIZE = 9;
 
 export const NewsListPage = () => {
-  const { data: articles, loading, error } = useNewsList();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const page = Math.max(1, Number(searchParams.get("pagina")) || 1);
+
+  const { data: articles, pagination, loading, error } = useNewsList(page, PAGE_SIZE);
+  const pageCount = pagination?.pageCount ?? 1;
 
   useEffect(() => {
     document.title = "Notícias | Escola de Conselhos do Piauí";
   }, []);
 
-  // Resolve URL da imagem: Strapi retorna caminho relativo (/uploads/...)
-  const getImageUrl = (article: NewsArticle): string => {
-    if (article.image?.url) return `${STRAPI_URL}${article.image.url}`;
-    if (article.imageUrl) return article.imageUrl;
-    return "/assets/images/banners/Banner_Geral.png";
+  const goToPage = (target: number) => {
+    setSearchParams(target === 1 ? {} : { pagina: String(target) });
+    window.scrollTo(0, 0);
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 py-16 px-4">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl font-bold text-gray-800 mb-2">Notícias</h1>
-        <p className="text-gray-500 mb-10">
-          Mantenha-se informado com nossas últimas publicações.
-        </p>
+    <>
+      <PageHeader
+        label="Notícias"
+        title="O que acontece na Escola."
+        intro="Editais, resultados, turmas e eventos da Escola de Conselhos do Piauí."
+      />
 
-        {/* Estado de carregamento — skeleton */}
+      <Container className="pb-24 md:pb-32">
         {loading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="animate-pulse bg-white rounded-xl h-64" />
+              <NewsCardSkeleton key={n} />
             ))}
           </div>
         )}
 
-        {/* Estado de erro */}
         {!loading && error && (
-          <div className="text-center py-16">
-            <p className="text-red-500 text-lg font-medium">
-              Erro ao carregar notícias.
-            </p>
-            <p className="text-red-400 text-sm mt-1">{error}</p>
-          </div>
+          <p className="text-lg text-ink-soft">
+            Não foi possível carregar as notícias agora. Tente novamente em
+            alguns instantes.
+          </p>
         )}
 
-        {/* Estado vazio */}
         {!loading && !error && articles?.length === 0 && (
-          <div className="text-center py-16 text-gray-400">
-            <p className="text-lg">Nenhuma notícia publicada ainda.</p>
-          </div>
+          <p className="text-lg text-ink-soft">
+            {page > 1 ? "Não há notícias nesta página." : "Nenhuma notícia publicada ainda."}
+          </p>
         )}
 
-        {/* Lista de notícias */}
         {!loading && !error && articles && articles.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (
-              <Link
-                key={article.id}
-                to={`/noticias/${article.slug}`}
-                className="block hover:opacity-90 transition-opacity">
-                <Card imageUrl={getImageUrl(article)} title={article.title}>
-                  <p className="text-sm text-gray-400 mb-1">
-                    {getBestDate(article.date, article.createdAt)}
-                  </p>
-                  <p className="text-gray-600 text-sm line-clamp-3">
-                    {article.excerpt}
-                  </p>
-                </Card>
-              </Link>
+              <NewsCard key={article.id} article={article} />
             ))}
           </div>
         )}
-      </div>
-    </main>
+
+        {!error && pageCount > 1 && (
+          <nav
+            aria-label="Paginação de notícias"
+            className="mt-20 flex items-center justify-between border-t border-ink/15 pt-6">
+            <button
+              type="button"
+              onClick={() => goToPage(page - 1)}
+              disabled={page <= 1 || loading}
+              className="btn btn-secondary disabled:pointer-events-none disabled:opacity-35">
+              <ChevronLeftIcon className="h-4 w-4" />
+              Anteriores
+            </button>
+            <span className="text-sm tabular-nums text-ink-soft">
+              Página {page} de {pageCount}
+            </span>
+            <button
+              type="button"
+              onClick={() => goToPage(page + 1)}
+              disabled={page >= pageCount || loading}
+              className="btn btn-secondary disabled:pointer-events-none disabled:opacity-35">
+              Próximas
+              <ChevronRightIcon className="h-4 w-4" />
+            </button>
+          </nav>
+        )}
+      </Container>
+    </>
   );
 };

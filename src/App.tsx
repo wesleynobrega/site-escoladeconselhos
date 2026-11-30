@@ -6,6 +6,7 @@ import { GalleryListPage } from './pages/GalleryListPage';
 import { HomePage } from './pages/HomePage';
 import { NewsDetailPage } from './pages/NewsDetailPage';
 import { NewsListPage } from './pages/NewsListPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="noticias/:slug" element={<NewsDetailPage />} />
         <Route path="galeria" element={<GalleryListPage />} />
         <Route path="galeria/:slug" element={<GalleryDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
